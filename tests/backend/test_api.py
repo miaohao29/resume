@@ -32,14 +32,17 @@ def test_profile_returns_public_contact_only(client):
     assert "18361273710" not in response.get_data(as_text=True)
 
 
-def test_projects_returns_five_projects(client):
+def test_projects_returns_all_projects(client):
     response = client.get("/api/v1/projects?locale=zh-CN")
     assert response.status_code == 200
     projects = response.get_json()["data"]
-    assert len(projects) == 5
+    assert len(projects) == 14
     assert {project["id"] for project in projects} == {
-        "intelligent-proofreading", "agent-platform", "fuzzy-matching",
-        "residual-value-management", "ifrs9-system",
+        "vla-post-training", "robot-agent", "xr-teleoperation",
+        "risk-strategy-system", "risk-model-lifecycle", "residual-value-model",
+        "residual-value-management", "ifrs9-provisioning", "ifrs9-system",
+        "fuzzy-matching", "multimodal-risk-control", "risk-monitoring-analytics",
+        "intelligent-proofreading", "agent-platform",
     }
 
 

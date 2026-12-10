@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Locale, Profile } from '../../types/content'
+import type { Capability, Locale, Profile } from '../../types/content'
 import { uiCopy } from '../../data/uiCopy'
 
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -14,6 +14,30 @@ export function CapabilityMatrix({ profile, locale }: { profile: Profile; locale
   const rest = profile.capabilities
     .map((item, index) => ({ item, index }))
     .filter((entry) => entry.index !== coreIndex)
+  // 核心卡片与最后一格交换显示顺序：核心卡片前置，原最后一格后置
+  const leading = rest.slice(0, -1)
+  const trailing = rest[rest.length - 1]
+
+  const renderCard = (entry: { item: Capability; index: number }, position: number) => {
+    const { item, index } = entry
+    return (
+      <article
+        className="capability"
+        key={item.name}
+        data-reveal
+        style={{ '--i': position } as CSSProperties}
+      >
+        <small>{pad(index + 1)}</small>
+        <h3>{item.name}</h3>
+        <ul className="capability-tech" aria-label={copy.techStack}>
+          {(item.technologies ?? []).map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+        <p>{index < coreIndex ? copy.pipelineTag : copy.productionTag}</p>
+      </article>
+    )
+  }
 
   return (
     <section id="capabilities" className="section-shell" aria-labelledby="capabilities-title">
@@ -28,31 +52,15 @@ export function CapabilityMatrix({ profile, locale }: { profile: Profile; locale
       </div>
 
       <div className="capability-grid">
-        {rest.map(({ item, index }, position) => (
-          <article
-            className="capability"
-            key={item.name}
-            data-reveal
-            style={{ '--i': position } as CSSProperties}
-          >
-            <small>{pad(index + 1)}</small>
-            <h3>{item.name}</h3>
-            <ul className="capability-tech" aria-label={copy.techStack}>
-              {(item.technologies ?? []).map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
-            <p>{index < coreIndex ? copy.pipelineTag : copy.productionTag}</p>
-          </article>
-        ))}
+        {leading.map((entry, position) => renderCard(entry, position))}
         <article
           className="capability-core"
           data-reveal
-          style={{ '--i': rest.length } as CSSProperties}
+          style={{ '--i': leading.length } as CSSProperties}
         >
           <div className="core-head">
             <small>
-              {copy.coreLabel} / {pad(coreIndex + 1)}
+              {pad(coreIndex + 1)} / {copy.coreLabel}
             </small>
             <h3>{core.name}</h3>
           </div>
@@ -79,6 +87,7 @@ export function CapabilityMatrix({ profile, locale }: { profile: Profile; locale
             )}
           </div>
         </article>
+        {trailing ? renderCard(trailing, rest.length) : null}
       </div>
     </section>
   )
