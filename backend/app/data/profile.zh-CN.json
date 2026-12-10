@@ -1,0 +1,75 @@
+{
+  "name": {"zh-CN": "苗灏", "en-US": "Miao Hao"},
+  "title": "数据科学家 / 算法工程师 / 系统架构师",
+  "summary": "从想法到生产：独立完成数据采集、清洗、建模，以及系统开发与部署，交付可运行、可管理的业务系统。",
+  "capabilities": [
+    {"name": "数据采集与清洗", "technologies": ["Python", "BeautifulSoup", "Requests", "Selenium", "Scrapy", "Pandas", "NumPy"]},
+    {"name": "数据存储与查询", "technologies": ["MySQL", "PostgreSQL", "TiDB", "Hive", "Spark SQL", "Redis", "Elasticsearch"]},
+    {"name": "数据可视化与报表", "technologies": ["Tableau", "Superset", "FineBI", "PPT", "Excel", "SQL", "Matplotlib", "ECharts"]},
+    {"name": "算法与建模", "groups": [
+      {"label": "机器学习", "items": ["scikit-learn", "LR", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
+      {"label": "深度学习", "items": ["PyTorch", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT"]},
+      {"label": "具身智能", "items": ["VLA", "OpenVLA", "π0.5", "强化学习"]},
+      {"label": "大模型应用", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
+    ]},
+    {"name": "模型部署与服务", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},
+    {"name": "系统开发与运维", "technologies": ["Python", "Vue 3", "Linux", "Git", "CI/CD", "Prometheus"]}
+  ],
+  "experience": [
+    {
+      "period": "2026.08 - 至今",
+      "company": "双子智擎具身智能科技有限公司",
+      "role": "高级数据挖掘工程师",
+      "description": "负责具身遥操、数据采集、数据平台、算法设计、模型训练与部署。",
+      "details": [
+        "真机遥操：基于 PICO 与宇树遥操框架，控制机器人本体，开发遥操作脚本，优化 IK 算法。",
+        "数据管理：打通采集接入、质检、标注、入库、版本管理与算法取数。",
+        "算法开发：基于遥操数据开发适配 VLA、强化学习、世界模型以及 Harness Agent。",
+        "模型平台：覆盖数据处理、模型选择、训练、评估、上线与用户管理。"
+      ]
+    },
+    {
+      "period": "2023.06 - 2026.06",
+      "company": "斯泰兰蒂斯融资租赁有限公司",
+      "role": "高级模型管理专家",
+      "description": "负责风控模型、风控策略、残值管理、IFRS9、风险监控与系统开发。",
+      "details": [
+        "风控模型：主导开发 Pre-A 卡、A 卡、F 卡等全生命周期风控模型，实现风险精准识别与量化评估。",
+        "风控策略：从 0 到 1 构建贷前、贷中、贷后全流程风控策略体系，涵盖准入策略、授信策略、监控策略等核心模块。",
+        "残值管理：开发残值评估相关算法、策略模型，控制残值风险。",
+        "资产拨备：IFRS9 计算、参数更新、模型更新及变化归因分析，控制信用风险。",
+        "系统开发：残值管理系统、策略自动化开发系统、IFRS9 系统、反欺诈模糊匹配软件。",
+        "监控体系：整合公司数据资源，组建数据管理中心，搭建租前、租中、租后的风险监控体系。",
+        "团队建设：培训部门风控策略岗与风控模型岗的技术方法理论，解决团队遇见的难题，推动整个部门技术提升。"
+      ]
+    },
+    {
+      "period": "2021.05 - 2023.04",
+      "company": "上海慧贤网络科技有限公司",
+      "role": "高级数据分析师",
+      "description": "负责算法模型、策略制定、数据仓库和业务风险监控。",
+      "details": [
+        "风控算法开发：基于业务场景特征，开发欺诈检测等风控算法模型，实现风险精准识别。",
+        "策略制定与优化：根据业务风险特征，制定差异化风控策略，通过 A/B 测试和灰度测试持续优化策略效果。",
+        "多模态风控技术：融合图像识别（宿舍打卡检测）、自然语言处理（文本信息提取）等多模态技术增强风控能力。",
+        "数据分析与监控：搭建业务风险监控体系，建立日报、周报、月报机制，及时发现异常风险。"
+      ]
+    },
+    {
+      "period": "2018.08 - 2021.01",
+      "company": "上海软科教育信息咨询有限公司",
+      "role": "数据分析师",
+      "description": "负责数据质量管理、评价模型开发、咨询报告与团队管理。",
+      "details": [
+        "评价模型开发：基于排名目的设计指标体系，开发大学排名评价模型，支撑教育决策。",
+        "数据分析咨询：为政府、高校提供深度数据分析服务，撰写专业咨询报告。",
+        "团队管理培养：管理 50+ 名实习生团队，建立人才培养体系，提升团队专业能力。"
+      ]
+    }
+  ],
+  "education": [
+    {"period": "2015.09 - 2018.06", "school": "中国矿业大学", "degree": "理学硕士", "major": "运筹学与控制论"},
+    {"period": "2010.09 - 2014.06", "school": "黄淮学院", "degree": "教育学学士", "major": "小学教育（数学方向）"}
+  ],
+  "contact": {"email": "hao.miao@cumt.edu.cn", "repository": "https://gitee.com/miaohao29/resume.git"}
+}
