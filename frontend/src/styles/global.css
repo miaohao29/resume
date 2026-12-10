@@ -190,16 +190,6 @@ section[id] {
   font-size: clamp(14.5px, 1.4vw, 18px);
   line-height: 1.7;
 }
-.section-subtitle span {
-  color: var(--accent);
-}
-.section-intro {
-  max-width: 360px;
-  margin: 0 0 6px;
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.8;
-}
 
 /* ---------- 头部导航 ---------- */
 .site-header {
@@ -937,19 +927,14 @@ section[id] {
   background: linear-gradient(90deg, rgba(143, 255, 227, 0.045), transparent 70%);
 }
 .timeline-index {
-  font: 400 11px var(--font-mono);
+  font: 400 14px var(--font-mono);
   letter-spacing: 0.1em;
   color: var(--muted);
   padding-top: 3px;
   font-variant-numeric: tabular-nums;
-  transition: color 0.3s ease;
-}
-.timeline article:hover .timeline-index,
-.timeline article:focus-visible .timeline-index {
-  color: var(--accent);
 }
 .timeline-date {
-  font: 400 11.5px var(--font-mono);
+  font: 400 14px var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--muted);
   padding-top: 4px;
@@ -1094,7 +1079,7 @@ section[id] {
   gap: 16px;
 }
 .project-number {
-  font: 400 11px var(--font-mono);
+  font: 400 19px var(--font-mono);
   letter-spacing: 0.1em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1132,7 +1117,7 @@ section[id] {
   padding: 5px 8px;
   border: 1px solid var(--line);
   color: #b8c7cd;
-  font: 400 9.5px var(--font-mono);
+  font: 400 12px var(--font-mono);
   letter-spacing: 0.04em;
 }
 .card-link {
@@ -1187,7 +1172,7 @@ section[id] {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
-.education p {
+.education article p {
   margin: 0 0 5px;
   color: var(--ink-soft);
   font-size: 15px;
@@ -1690,9 +1675,6 @@ section[id] {
   .section-heading {
     display: block;
     margin-bottom: 42px;
-  }
-  .section-intro {
-    margin-top: 24px;
   }
   .capability-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

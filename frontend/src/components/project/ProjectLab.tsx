@@ -15,7 +15,6 @@ export function ProjectLab({ projects, locale }: { projects: Project[]; locale: 
             <span>{copy.accent}</span>
           </p>
         </div>
-        <p className="section-intro">{copy.intro}</p>
       </div>
 
       <div className="project-grid">

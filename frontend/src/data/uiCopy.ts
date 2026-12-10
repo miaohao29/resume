@@ -47,7 +47,6 @@ export interface UiCopy {
     eyebrow: string
     title: string
     accent: string
-    intro: string
     explore: string
   }
   education: { label: string; eyebrow: string; title: string; accent: string }
@@ -115,8 +114,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
     capabilities: {
       label: '能力矩阵',
       eyebrow: '02能力矩阵',
-      title: '从数据到系统，',
-      accent: '让算法落地。',
+      title: '六个能力层，',
+      accent: '串起数据到系统的闭环。',
       coreLabel: '核心',
       pipelineTag: '数据管道',
       productionTag: '生产系统',
@@ -126,28 +125,26 @@ export const uiCopy: Record<Locale, UiCopy> = {
       label: '工作经历',
       eyebrow: '03工作经历',
       title: '在真实业务里，',
-      accent: '打磨模型与系统。',
+      accent: '让个人价值与业务目标同频。',
     },
     projects: {
       label: '项目经历',
       eyebrow: '04项目经历',
       title: '把复杂问题，',
-      accent: '变成可运行的系统。',
-      intro:
-        '从大模型应用到金融风控，从模糊匹配到具身智能。每一个项目，都是算法与真实业务相遇后的系统化答案。',
+      accent: '拆解为流程化、标准化、工程化的项目。',
       explore: '查看案例',
     },
     education: {
       label: '教育背景',
       eyebrow: '05教育背景',
-      title: '学术训练，',
-      accent: '是工程的底层结构。',
+      title: '把学术训练，',
+      accent: '沉淀为工程直觉。',
     },
     contact: {
       label: '联系方式',
       eyebrow: '06联系方式',
-      title: '一起构建',
-      accent: '下一个系统。',
+      title: '把数据跑通到价值，',
+      accent: '随时联系。',
       email: '邮箱',
       repo: 'GITEE / 源码证据',
       copy: '复制邮箱',
@@ -214,8 +211,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
     capabilities: {
       label: 'Capabilities',
       eyebrow: '02Capabilities',
-      title: 'From data to systems, ',
-      accent: 'algorithms that ship.',
+      title: 'Six capability layers, ',
+      accent: 'one closed loop from data to systems.',
       coreLabel: 'CORE',
       pipelineTag: 'DATA PIPELINE',
       productionTag: 'PRODUCTION SYSTEM',
@@ -225,28 +222,26 @@ export const uiCopy: Record<Locale, UiCopy> = {
       label: 'Experience',
       eyebrow: '03Experience',
       title: 'In real business, ',
-      accent: 'refining models and systems.',
+      accent: 'personal value in step with company goals.',
     },
     projects: {
       label: 'Projects',
       eyebrow: '04Projects',
       title: 'Turning complexity ',
-      accent: 'into running systems.',
-      intro:
-        'From LLM applications to financial risk, from fuzzy matching to embodied intelligence — each project is a systematic answer where algorithms meet real business.',
+      accent: 'into processable, standardized, engineered projects.',
       explore: 'Explore case',
     },
     education: {
       label: 'Education',
       eyebrow: '05Education',
       title: 'Academic training, ',
-      accent: 'the foundation of engineering.',
+      accent: 'distilled into engineering instinct.',
     },
     contact: {
       label: 'Contact',
       eyebrow: '06Contact',
-      title: "Let's build ",
-      accent: 'the next system.',
+      title: 'From data to value, ',
+      accent: 'get in touch anytime.',
       email: 'EMAIL',
       repo: 'GITEE / SOURCE EVIDENCE',
       copy: 'Copy email',
