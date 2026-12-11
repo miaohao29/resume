@@ -19,7 +19,7 @@ export function ExperienceTimeline({ profile, locale }: { profile: Profile; loca
 
       <div className="timeline">
         {profile.experience.map((item, index) => (
-          <ExperienceItem key={index} item={item} index={index} />
+          <ExperienceItem key={index} item={item} index={index} locale={locale} />
         ))}
       </div>
     </section>

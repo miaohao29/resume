@@ -921,8 +921,7 @@ section[id] {
   border-bottom: 1px solid var(--line);
   transition: background 0.3s ease, padding-left 0.35s var(--ease-out);
 }
-.timeline article:hover,
-.timeline article:focus-visible {
+.timeline article:hover {
   padding-left: 16px;
   background: linear-gradient(90deg, rgba(143, 255, 227, 0.045), transparent 70%);
 }
@@ -964,7 +963,7 @@ section[id] {
   color: var(--ink-soft);
   font-size: 14px;
 }
-/* 折叠态隐藏工作详情；悬停时用 grid 行高过渡展开，避免高度跳变 */
+/* 折叠态隐藏工作详情；点击“工作详情”后用 grid 行高过渡展开，避免高度跳变 */
 .timeline-details {
   display: grid;
   grid-template-rows: 0fr;
@@ -1016,21 +1015,53 @@ section[id] {
   height: 1px;
   background: var(--accent-line);
 }
-.timeline article:hover .timeline-details,
-.timeline article:focus-visible .timeline-details {
+.timeline article.is-expanded .timeline-details {
   grid-template-rows: 1fr;
   margin-top: 12px;
   opacity: 1;
 }
-.timeline article:hover .timeline-summary,
-.timeline article:focus-visible .timeline-summary {
+.timeline article.is-expanded .timeline-summary {
   color: var(--ink-soft);
   line-height: 2.05;
 }
-.timeline article:hover .timeline-duties li,
-.timeline article:focus-visible .timeline-duties li {
+.timeline article.is-expanded .timeline-duties li {
   color: var(--ink-soft);
   line-height: 1.95;
+}
+
+/* “工作详情”切换按钮：沿用历史样式，9px 等宽字体，位于公司名称之后 */
+.timeline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(132, 147, 160, 0.65);
+  font: 400 9px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.timeline-toggle i {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.35s var(--ease-out);
+}
+.timeline-toggle:hover {
+  color: var(--accent);
+}
+.timeline-toggle:focus-visible {
+  outline: 1px solid var(--accent-line);
+  outline-offset: 4px;
+}
+.timeline article.is-expanded .timeline-toggle {
+  color: var(--accent);
+}
+.timeline article.is-expanded .timeline-toggle i {
+  transform: rotate(45deg);
 }
 
 /* ---------- 项目实验室 ---------- */

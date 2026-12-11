@@ -41,6 +41,8 @@ export interface UiCopy {
     eyebrow: string
     title: string
     accent: string
+    details: string
+    hideDetails: string
   }
   projects: {
     label: string
@@ -126,6 +128,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: '03工作经历',
       title: '在真实业务里，',
       accent: '让个人价值与业务目标同频。',
+      details: '工作详情',
+      hideDetails: '收起详情',
     },
     projects: {
       label: '项目经历',
@@ -223,6 +227,8 @@ export const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: '03Experience',
       title: 'In real business, ',
       accent: 'personal value in step with company goals.',
+      details: 'View details',
+      hideDetails: 'Hide details',
     },
     projects: {
       label: 'Projects',
