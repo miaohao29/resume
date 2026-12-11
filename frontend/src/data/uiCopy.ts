@@ -79,6 +79,16 @@ export interface UiCopy {
     loading: string
     notFound: string
     returnHome: string
+    showcaseEyebrow: string
+    showcase: string
+    showcaseOpen: string
+    showcaseHint: string
+    showcaseModules: string
+    showcaseFeatures: string
+    showcaseWorkflows: string
+    showcaseGroupUnit: string
+    showcaseFeatureUnit: string
+    showcaseWorkflowUnit: string
   }
   notFound: { eyebrow: string; headline: string; body: string; action: string }
 }
@@ -171,6 +181,16 @@ export const uiCopy: Record<Locale, UiCopy> = {
       loading: '正在载入项目',
       notFound: '未找到该项目',
       returnHome: '返回首页',
+      showcaseEyebrow: 'SYSTEM / INTERFACE',
+      showcase: '系统界面',
+      showcaseOpen: '查看原图',
+      showcaseHint: '切换界面预览',
+      showcaseModules: '四大业务模块',
+      showcaseFeatures: '功能模块',
+      showcaseWorkflows: '典型工作流',
+      showcaseGroupUnit: '个分组',
+      showcaseFeatureUnit: '个功能',
+      showcaseWorkflowUnit: '条链路',
     },
     notFound: {
       eyebrow: '404 / NOT FOUND',
@@ -274,6 +294,16 @@ export const uiCopy: Record<Locale, UiCopy> = {
       loading: 'Loading case study',
       notFound: 'Project not found',
       returnHome: 'Return home',
+      showcaseEyebrow: 'SYSTEM / INTERFACE',
+      showcase: 'System interface',
+      showcaseOpen: 'OPEN FULL IMAGE',
+      showcaseHint: 'Switch interface preview',
+      showcaseModules: 'Four business modules',
+      showcaseFeatures: 'Feature modules',
+      showcaseWorkflows: 'Typical workflows',
+      showcaseGroupUnit: 'groups',
+      showcaseFeatureUnit: 'features',
+      showcaseWorkflowUnit: 'flows',
     },
     notFound: {
       eyebrow: '404 / NOT FOUND',

@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import type { Locale, Project } from '../../types/content'
 import { uiCopy } from '../../data/uiCopy'
+import { projectShowcases } from '../../data/projectShowcases'
+import { ProjectShowcase } from './ProjectShowcase'
 
 export function ProjectDetail({ project, locale }: { project: Project; locale: Locale }) {
   const copy = uiCopy[locale].detail
+  const showcase = projectShowcases[locale][project.id]
 
   return (
     <main id="main" className="detail section-shell">
@@ -23,6 +26,8 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
         <h1>{project.title}</h1>
         <p>{project.background}</p>
       </div>
+
+      {showcase ? <ProjectShowcase showcase={showcase} locale={locale} /> : null}
 
       <div className="detail-grid">
         <section className="detail-main" data-reveal>
