@@ -15,6 +15,9 @@ frontend/node_modules/
 frontend/dist/
 npm-debug.log*
 
+# 构建产物压缩包
+resume-dist.zip
+
 # 调试与截图产物
 .screenshots/
 *.log
