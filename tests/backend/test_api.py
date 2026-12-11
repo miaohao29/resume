@@ -36,13 +36,13 @@ def test_projects_returns_all_projects(client):
     response = client.get("/api/v1/projects?locale=zh-CN")
     assert response.status_code == 200
     projects = response.get_json()["data"]
-    assert len(projects) == 14
+    assert len(projects) == 15
     assert {project["id"] for project in projects} == {
         "vla-post-training", "robot-agent", "xr-teleoperation",
         "risk-strategy-system", "risk-model-lifecycle", "residual-value-model",
         "residual-value-management", "ifrs9-provisioning", "ifrs9-system",
-        "fuzzy-matching", "multimodal-risk-control", "risk-monitoring-analytics",
-        "intelligent-proofreading", "agent-platform",
+        "fuzzy-matching", "variable-derivation", "multimodal-risk-control",
+        "risk-monitoring-analytics", "intelligent-proofreading", "agent-platform",
     }
 
 

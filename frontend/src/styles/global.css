@@ -1361,7 +1361,7 @@ section[id] {
 .detail-hero h1 {
   max-width: 960px;
   margin: 0 0 26px;
-  font-size: clamp(44px, 7vw, 92px);
+  font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.05em;
@@ -1860,7 +1860,7 @@ section[id] {
     padding: 48px 0 54px;
   }
   .detail-hero h1 {
-    font-size: clamp(40px, 12vw, 56px);
+    font-size: clamp(24px, 7vw, 30px);
   }
   .detail-hero > p:last-child {
     font-size: 15px;
