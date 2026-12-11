@@ -23,7 +23,10 @@ export function ProjectCard({
     >
       <div className="project-card-top">
         <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="project-category">{project.category}</span>
+        <span className="project-labels">
+          <span className="project-type">{project.type}</span>
+          <span className="project-category">{project.category}</span>
+        </span>
       </div>
       <h3>{project.title}</h3>
       <p className="project-brief">{project.background}</p>

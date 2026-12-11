@@ -57,4 +57,4 @@ def test_project_detail_has_consistent_fields_and_english_content(client):
     assert response.status_code == 200
     project = response.get_json()["data"]
     assert project["title"] == "TMSR Agent Platform"
-    assert {"id", "title", "category", "featured", "background", "problem", "responsibilities", "technologies", "architecture", "highlights", "outcomes", "source_evidence"} <= project.keys()
+    assert {"id", "title", "category", "type", "featured", "background", "problem", "responsibilities", "technologies", "architecture", "highlights", "outcomes", "source_evidence"} <= project.keys()

@@ -16,6 +16,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           {copy.projectLabel} / {project.id.toUpperCase()}
         </p>
         <div className="detail-meta">
+          <span className="chip">{project.type}</span>
           <span className="chip">{project.category}</span>
           <span className="chip status-chip">● {copy.status}</span>
         </div>

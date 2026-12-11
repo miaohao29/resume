@@ -157,7 +157,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     },
     footer: { rights: '© 2026 苗灏', tagline: '数据 → 算法 → 系统 → 价值', top: '回到顶部' },
     detail: {
-      back: '返回项目实验室',
+      back: '返回项目经历',
       projectLabel: '项目',
       status: '已上线',
       problem: '问题与目标',
@@ -260,7 +260,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       top: 'Back to top',
     },
     detail: {
-      back: 'BACK TO LAB',
+      back: 'BACK TO PROJECTS',
       projectLabel: 'PROJECT',
       status: 'LIVE',
       problem: 'Problem & goal',

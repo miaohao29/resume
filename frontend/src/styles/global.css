@@ -1115,6 +1115,19 @@ section[id] {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.project-labels {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-type {
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font: 400 9px var(--font-mono);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
 .project-category {
   font: 400 9.5px var(--font-mono);
   letter-spacing: 0.12em;
