@@ -10,5 +10,27 @@ export interface ShowcaseGroup { name:string; summary:string; features:ShowcaseF
 export interface ShowcaseStep { title:string; description:string }
 export interface ShowcaseWorkflow { name:string; steps:ShowcaseStep[] }
 export interface ProjectShowcase { intro:string; eyebrow?:string; heading?:string; modulesHeading?:string; shots:ShowcaseShot[]; modules:ShowcaseModule[]; groups:ShowcaseGroup[]; workflows:ShowcaseWorkflow[] }
+export interface DesignMetric { value:string; label:string; note:string }
+export interface DesignCard { name:string; scope:string; description:string; dimensions:ShowcaseDimension[] }
+export interface DesignOption { id:string; name:string; approach:string; score:string; verdict:string; recommended?:boolean }
+export interface DesignGroup { name:string; summary:string; features:ShowcaseFeature[] }
+export interface DesignRisk { title:string; handling:string }
+export interface ProjectDesign {
+  eyebrow?:string
+  heading:string
+  intro:string
+  metrics:DesignMetric[]
+  decisionsHeading:string
+  cards:DesignCard[]
+  optionsHeading:string
+  optionsSummary:string
+  options:DesignOption[]
+  implementationHeading:string
+  implementationSummary:string
+  groups:DesignGroup[]
+  risksHeading:string
+  risksSummary:string
+  risks:DesignRisk[]
+}
 export interface Project { id:string; title:string; category:string; type:string; featured:boolean; background:string; problem:string; responsibilities:string[]; technologies:string[]; architecture:string[]; highlights:string[]; outcomes:string[]; source_evidence:{repository:string;note:string}; showcase?:ProjectShowcase }
 export type ApiResponse<T> = {success:true;data:T} | {success:false;error:{code:string;message:string}}
