@@ -11,9 +11,9 @@ export function ProjectShowcase({ showcase, locale }: { showcase: Showcase; loca
   return (
     <section className="showcase" aria-labelledby="showcase-title">
       <p className="eyebrow" id="showcase-title">
-        {copy.showcaseEyebrow}
+        {showcase.eyebrow ?? copy.showcaseEyebrow}
       </p>
-      <h2>{copy.showcase}</h2>
+      <h2>{showcase.heading ?? copy.showcase}</h2>
       <p className="showcase-lead">{showcase.intro}</p>
 
       <div className="showcase-frame">
@@ -49,7 +49,7 @@ export function ProjectShowcase({ showcase, locale }: { showcase: Showcase; loca
         ))}
       </div>
 
-      <h3 className="showcase-subhead">{copy.showcaseModules}</h3>
+      <h3 className="showcase-subhead">{showcase.modulesHeading ?? copy.showcaseModules}</h3>
       <div className="showcase-modules">
         {showcase.modules.map((item, index) => (
           <article className="showcase-module" key={item.name}>

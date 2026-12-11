@@ -9,6 +9,6 @@ export interface ShowcaseFeature { name:string; description:string; tags:string[
 export interface ShowcaseGroup { name:string; summary:string; features:ShowcaseFeature[] }
 export interface ShowcaseStep { title:string; description:string }
 export interface ShowcaseWorkflow { name:string; steps:ShowcaseStep[] }
-export interface ProjectShowcase { intro:string; shots:ShowcaseShot[]; modules:ShowcaseModule[]; groups:ShowcaseGroup[]; workflows:ShowcaseWorkflow[] }
+export interface ProjectShowcase { intro:string; eyebrow?:string; heading?:string; modulesHeading?:string; shots:ShowcaseShot[]; modules:ShowcaseModule[]; groups:ShowcaseGroup[]; workflows:ShowcaseWorkflow[] }
 export interface Project { id:string; title:string; category:string; type:string; featured:boolean; background:string; problem:string; responsibilities:string[]; technologies:string[]; architecture:string[]; highlights:string[]; outcomes:string[]; source_evidence:{repository:string;note:string}; showcase?:ProjectShowcase }
 export type ApiResponse<T> = {success:true;data:T} | {success:false;error:{code:string;message:string}}

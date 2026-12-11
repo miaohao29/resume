@@ -10,6 +10,7 @@ import type { Locale, ProjectShowcase } from '../types/content'
 const base = '/showcase/intelligent-proofreading'
 const agentBase = '/showcase/agent-platform'
 const ifrs9 = '/showcase/ifrs9-system'
+const rv = '/showcase/residual-value-management'
 
 export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> = {
   'zh-CN': {
@@ -735,6 +736,243 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
             { title: '参数准备', description: '补充业务线参数、模型与系数配置。' },
             { title: '试算验证', description: '执行试算并核对各业务线结果。' },
             { title: '上线运行', description: '发布参数并纳入月度计提流程。' },
+          ],
+        },
+      ],
+    },
+    'residual-value-management': {
+      intro:
+        '以下界面截取自真实运行的残值管理系统「星值引擎」。系统覆盖残值评估、模型部署、预评模型、基础数据与权限审计，这里保留首页、评估工作台、专用模型部署与预评模型四个界面，完整功能按需展开。',
+      shots: [
+        {
+          id: 'overview',
+          label: '首页概览',
+          src: `${rv}/overview.jpg`,
+          thumb: `${rv}/overview.thumb.jpg`,
+          caption: '首页概览：左侧按残值评估、模型部署、算法/数据/权限/日志组织导航，右侧说明系统定位与四项核心能力。',
+        },
+        {
+          id: 'assessment',
+          label: '残值评估',
+          src: `${rv}/assessment.jpg`,
+          thumb: `${rv}/assessment.thumb.jpg`,
+          caption:
+            '已上市车型评估：填写品牌、车系、车型、城市、上牌时间与行驶里程，右侧返回残值结果与 12–60 月残值率矩阵。',
+        },
+        {
+          id: 'deploy-special',
+          label: '专用模型部署',
+          src: `${rv}/deploy-special.jpg`,
+          thumb: `${rv}/deploy-special.thumb.jpg`,
+          caption:
+            '专用模型部署：按品牌/车系/车型管理模型，支持参数配置、灰度测试、上线/下线与模型文件上传。',
+        },
+        {
+          id: 'pre-assessment',
+          label: '预评模型',
+          src: `${rv}/pre-assessment.jpg`,
+          thumb: `${rv}/pre-assessment.thumb.jpg`,
+          caption:
+            '预评模型：按品牌/车系展示 R²、1 月/12 月残值、模型日期与状态，支持训练部署、参数配置与模型回滚。',
+        },
+      ],
+      modules: [
+        {
+          name: '残值评估',
+          scope: '已上市 · 未上市车型',
+          description:
+            '基于 PMML 残值模型与车辆基础数据，为业务人员提供自助评估入口：选择车辆与车况后返回残值结果和月度残值率矩阵，并可导出 PDF 报告。',
+          dimensions: [
+            { label: '已上市车型', text: '品牌 → 车系 → 车型级联选择，结合城市、上牌时间与里程评估' },
+            { label: '未上市车型', text: '支持新车系与旧车系新车系，以指导价、预测车龄与里程测算' },
+            { label: '结果输出', text: '12–60 月残值率矩阵、评估结果展示与 PDF 报告导出' },
+          ],
+        },
+        {
+          name: '模型部署',
+          scope: '专用 · 通用 · 预评',
+          description:
+            '把离线训练的残值模型统一纳管：按应用范围上传模型、配置业务参数，并通过灰度测试、上线/下线与回滚控制模型在各品牌、车系和车型上的生效范围。',
+          dimensions: [
+            { label: '专用模型', text: '按品牌、车系或车型定制，服务单车型/单系列评估' },
+            { label: '通用模型', text: '全品牌集成算法，覆盖跨品牌、跨车型与产品设计测算' },
+            { label: '预评模型', text: '按车系训练，展示 R² 与 1/12 月残值，支持灰度与回滚' },
+          ],
+        },
+        {
+          name: '数据与参数',
+          scope: '车辆主数据 · 系数',
+          description:
+            '统一维护品牌、车系、车型等基础数据，并提供上传、查询、模板下载与回滚；模型参数支持调整值、机构/个人折扣、新能源与营运系数配置。',
+          dimensions: [
+            { label: '基础数据', text: '品牌、车系、车型上传与同步，支持模板下载和按条件查询' },
+            { label: '模型参数', text: '调整值、机构/个人折扣、新能源系数与营运车辆系数' },
+            { label: '数据回滚', text: '上传批次可回滚，保留数据版本与操作记录' },
+          ],
+        },
+        {
+          name: '组织与审计',
+          scope: '多组织 · 权限 · 日志',
+          description:
+            '面向公司、部门与多角色协作，提供功能级权限和全流程日志，满足分级使用、内控与审计追溯要求。',
+          dimensions: [
+            { label: '组织管理', text: '公司、部门、用户分级维护，支持启用/停用与归属调整' },
+            { label: '角色权限', text: '角色-功能权限矩阵，页面与接口双重校验' },
+            { label: '操作审计', text: '登录、评估、导出、操作、上传等 8 类日志可查询' },
+          ],
+        },
+      ],
+      groups: [
+        {
+          name: '残值评估',
+          summary: '选择车辆 → 填写车况 → 模型推理 → 结果与报告',
+          features: [
+            {
+              name: '已上市车型评估',
+              description: '按品牌、车系、车型、城市、上牌时间与行驶里程评估，自动匹配专用或通用模型。',
+              tags: ['车辆级联', 'PMML 推理'],
+            },
+            {
+              name: '未上市车型评估',
+              description: '支持新车系与旧车系新车系两条路径，用新车指导价、预测车龄与里程完成残值预测。',
+              tags: ['未上市车型', '残值预测'],
+            },
+            {
+              name: '残值率矩阵',
+              description: '输出 12–60 月、多里程档位的残值率矩阵，辅助判断残值趋势与异常。',
+              tags: ['月度矩阵', '趋势判断'],
+            },
+            {
+              name: 'PDF 报告导出',
+              description: '将车辆信息、评估结果与残值矩阵导出为 PDF，便于评审与留档。',
+              tags: ['报告导出', '评审留档'],
+            },
+            {
+              name: '第三方评估接口',
+              description: '提供标准化的第三方评估 API，支持外部系统按车辆信息获取残值结果。',
+              tags: ['开放接口', '对外输出'],
+            },
+          ],
+        },
+        {
+          name: '模型部署',
+          summary: '上传模型 → 参数配置 → 灰度测试 → 上线/回滚',
+          features: [
+            {
+              name: '专用模型部署',
+              description: '按品牌、车系或车型上传 PMML 模型，维护应用对象、模型名称与生效状态。',
+              tags: ['专用模型', 'PMML'],
+            },
+            {
+              name: '通用模型部署',
+              description: '管理覆盖全品牌的集成算法模型，支持算法选择、模型上传与状态切换。',
+              tags: ['通用模型', '全品牌'],
+            },
+            {
+              name: '预评模型',
+              description: '按车系训练与部署预评模型，展示 R²、1 月/12 月残值、模型日期与上线状态。',
+              tags: ['模型训练', 'R² 监控'],
+            },
+            {
+              name: '参数配置',
+              description: '配置调整值、机构/个人折扣、新能源系数与营运系数，参数变化即时作用于评估结果。',
+              tags: ['业务参数', '折扣系数'],
+            },
+            {
+              name: '灰度与回滚',
+              description: '支持灰度测试、上线、下线与按日期回滚，控制模型切换风险。',
+              tags: ['灰度发布', '模型回滚'],
+            },
+          ],
+        },
+        {
+          name: '数据与参数',
+          summary: '模板下载 → 数据上传 → 校验同步 → 版本回滚',
+          features: [
+            {
+              name: '基础数据上传',
+              description: '上传品牌、车系、车型等基础数据，系统完成校验、解析与入库。',
+              tags: ['Excel 上传', '数据校验'],
+            },
+            {
+              name: '车型查询',
+              description: '按品牌、车系与车型名称查询车辆主数据，查看创建与修改时间。',
+              tags: ['主数据', '条件查询'],
+            },
+            {
+              name: '品牌系数',
+              description: '按品牌与算法维护残值系数，支持查询、更新与历史版本回滚。',
+              tags: ['品牌系数', '算法维度'],
+            },
+            {
+              name: '模板与回滚',
+              description: '提供标准上传模板，上传批次可回滚，降低误操作影响。',
+              tags: ['模板下载', '批次回滚'],
+            },
+          ],
+        },
+        {
+          name: '组织与审计',
+          summary: '公司/部门 → 用户/角色 → 权限矩阵 → 日志审计',
+          features: [
+            {
+              name: '公司与部门',
+              description: '维护公司、部门层级及归属关系，支持组织调整与启停。',
+              tags: ['组织架构', '分级管理'],
+            },
+            {
+              name: '用户与角色',
+              description: '管理用户账号、角色与数据权限，支持账号启停和审核人配置。',
+              tags: ['RBAC', '账号管理'],
+            },
+            {
+              name: '权限矩阵',
+              description: '按模块与操作配置角色权限，前端页面与后端接口同步校验。',
+              tags: ['功能权限', '接口鉴权'],
+            },
+            {
+              name: '日志审计',
+              description: '覆盖登录、评估、导出、操作、用户、公司部门、数据上传与预评估 8 类日志。',
+              tags: ['审计日志', '全流程追溯'],
+            },
+          ],
+        },
+      ],
+      workflows: [
+        {
+          name: '残值评估流程',
+          steps: [
+            { title: '选择车辆', description: '按品牌、车系、车型逐级选择，并指定城市与上牌时间。' },
+            { title: '填写车况', description: '输入行驶里程，未上市车型补充新车指导价与预测车龄。' },
+            { title: '模型推理', description: '系统匹配专用/通用模型，加载 PMML 完成残值计算。' },
+            { title: '结果与报告', description: '展示残值结果与月度矩阵，按需导出 PDF 报告。' },
+          ],
+        },
+        {
+          name: '模型上线流程',
+          steps: [
+            { title: '上传模型', description: '按品牌、车系或车型上传 PMML 模型文件并登记应用对象。' },
+            { title: '配置参数', description: '设置调整值、机构/个人折扣与新能源、营运系数。' },
+            { title: '灰度测试', description: '对小范围用户开放，验证模型输出与业务预期。' },
+            { title: '上线或回滚', description: '确认后上线生效；异常时下线并按日期回滚。' },
+          ],
+        },
+        {
+          name: '预评模型流程',
+          steps: [
+            { title: '选择车系', description: '按品牌与车系确定训练范围，检查样本量与 R²。' },
+            { title: '训练部署', description: '触发模型训练并生成对应日期的预评模型。' },
+            { title: '参数配置', description: '维护车系系数、阈值与残值率上下限。' },
+            { title: '灰度上线', description: '灰度测试通过后上线，持续观察 1 月/12 月残值。' },
+          ],
+        },
+        {
+          name: '数据维护流程',
+          steps: [
+            { title: '下载模板', description: '按数据类型下载标准 Excel 模板。' },
+            { title: '上传数据', description: '上传品牌、车系、车型或系数数据，系统校验格式。' },
+            { title: '同步生效', description: '解析入库并刷新评估页面可选范围。' },
+            { title: '异常回滚', description: '发现数据问题时按批次回滚到上一版本。' },
           ],
         },
       ],
@@ -1525,6 +1763,261 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
             { title: 'Prepare Parameters', description: 'Add business-line parameters, models, and coefficients.' },
             { title: 'Trial Calculation', description: 'Run a trial calculation and verify results for each business line.' },
             { title: 'Go Live', description: 'Publish the parameters and include them in the monthly provisioning flow.' },
+          ],
+        },
+      ],
+    },
+    'residual-value-management': {
+      intro:
+        'Screens are captured from the running Residual Value Management System (StarVal Engine). The system covers residual evaluation, model deployment, pre-assessment models, master data, permissions, and audit; four screens are kept here — homepage, evaluation workbench, specialized model deployment, and pre-assessment models — with the full feature set expanding below.',
+      shots: [
+        {
+          id: 'overview',
+          label: 'Homepage overview',
+          src: `${rv}/overview.jpg`,
+          thumb: `${rv}/overview.thumb.jpg`,
+          caption:
+            'Homepage: navigation for evaluation, model deployment, algorithms, data, permissions, and logs; the landing page explains the system positioning and four core capabilities.',
+        },
+        {
+          id: 'assessment',
+          label: 'Residual evaluation',
+          src: `${rv}/assessment.jpg`,
+          thumb: `${rv}/assessment.thumb.jpg`,
+          caption:
+            'Marketed-vehicle evaluation: choose brand, series, model, city, registration date, and mileage; the right panel returns the residual value and a 12–60 month residual-rate matrix.',
+        },
+        {
+          id: 'deploy-special',
+          label: 'Specialized model deployment',
+          src: `${rv}/deploy-special.jpg`,
+          thumb: `${rv}/deploy-special.thumb.jpg`,
+          caption:
+            'Specialized model deployment: manage models by brand/series/model, with parameter configuration, canary testing, online/offline, and model upload.',
+        },
+        {
+          id: 'pre-assessment',
+          label: 'Pre-assessment models',
+          src: `${rv}/pre-assessment.jpg`,
+          thumb: `${rv}/pre-assessment.thumb.jpg`,
+          caption:
+            'Pre-assessment models: R², 1/12-month residual value, model date, and status per series; supports training/deployment, parameter configuration, and rollback.',
+        },
+      ],
+      modules: [
+        {
+          name: 'Residual Evaluation',
+          scope: 'Marketed · Unreleased vehicles',
+          description:
+            'Built on PMML residual models and vehicle master data, the evaluation workbench lets business users select a vehicle and its condition, then returns the residual value and monthly residual-rate matrix with PDF export.',
+          dimensions: [
+            { label: 'Marketed vehicles', text: 'Cascading brand → series → model selection, evaluated by city, registration date, and mileage' },
+            { label: 'Unreleased vehicles', text: 'New-series and new-model-in-existing-series paths using guide price, predicted age, and mileage' },
+            { label: 'Outputs', text: '12–60 month residual-rate matrix, on-screen result, and PDF report export' },
+          ],
+        },
+        {
+          name: 'Model Deployment',
+          scope: 'Specialized · Universal · Pre-assessment',
+          description:
+            'Centralizes offline-trained residual models: upload by scope, configure business parameters, and control where each brand, series, or model takes effect through canary tests, online/offline, and rollback.',
+          dimensions: [
+            { label: 'Specialized', text: 'Tailored to a brand, series, or model for single-vehicle/series evaluation' },
+            { label: 'Universal', text: 'Cross-brand integrated algorithms for cross-model prediction and product-design testing' },
+            { label: 'Pre-assessment', text: 'Per-series models with R² and 1/12-month residual, canary release, and rollback' },
+          ],
+        },
+        {
+          name: 'Data & Parameters',
+          scope: 'Vehicle master data · Coefficients',
+          description:
+            'Maintains brand, series, and model master data with upload, query, template download, and rollback; model parameters cover adjustment values, institutional/personal discounts, NEV, and operating-vehicle coefficients.',
+          dimensions: [
+            { label: 'Master data', text: 'Brand, series, and model upload/sync with template download and filtered queries' },
+            { label: 'Model parameters', text: 'Adjustment values, institutional/personal discounts, NEV and operating-vehicle coefficients' },
+            { label: 'Rollback', text: 'Upload batches can be rolled back with versions and operation records preserved' },
+          ],
+        },
+        {
+          name: 'Organization & Audit',
+          scope: 'Multi-org · Permissions · Logs',
+          description:
+            'Supports companies, departments, and multiple roles with feature-level permissions and end-to-end logs for tiered usage, internal control, and audit traceability.',
+          dimensions: [
+            { label: 'Organization', text: 'Company, department, and user hierarchies with enable/disable and ownership changes' },
+            { label: 'Roles', text: 'Role-feature permission matrix enforced on both pages and APIs' },
+            { label: 'Audit', text: 'Eight log categories including login, evaluation, export, operation, and data upload' },
+          ],
+        },
+      ],
+      groups: [
+        {
+          name: 'Residual Evaluation',
+          summary: 'Select vehicle → Enter condition → Model inference → Result and report',
+          features: [
+            {
+              name: 'Marketed Vehicle Evaluation',
+              description:
+                'Evaluates by brand, series, model, city, registration date, and mileage, automatically matching specialized or universal models.',
+              tags: ['Cascading select', 'PMML inference'],
+            },
+            {
+              name: 'Unreleased Vehicle Evaluation',
+              description:
+                'Supports new-series and new-model-in-existing-series paths using guide price, predicted age, and mileage.',
+              tags: ['Unreleased models', 'Residual forecast'],
+            },
+            {
+              name: 'Residual-Rate Matrix',
+              description:
+                'Outputs a 12–60 month residual-rate matrix across mileage bands for trend and anomaly checks.',
+              tags: ['Monthly matrix', 'Trend check'],
+            },
+            {
+              name: 'PDF Report Export',
+              description: 'Exports vehicle information, evaluation results, and the matrix to PDF for review and filing.',
+              tags: ['Report export', 'Review filing'],
+            },
+            {
+              name: 'Third-Party Evaluation API',
+              description:
+                'Provides a standardized API so external systems can obtain residual values from vehicle information.',
+              tags: ['Open API', 'External output'],
+            },
+          ],
+        },
+        {
+          name: 'Model Deployment',
+          summary: 'Upload model → Configure parameters → Canary test → Release/rollback',
+          features: [
+            {
+              name: 'Specialized Model Deployment',
+              description:
+                'Upload PMML models by brand, series, or model and maintain their scope, name, and activation status.',
+              tags: ['Specialized', 'PMML'],
+            },
+            {
+              name: 'Universal Model Deployment',
+              description:
+                'Manage cross-brand integrated algorithms with algorithm selection, model upload, and status switching.',
+              tags: ['Universal', 'All brands'],
+            },
+            {
+              name: 'Pre-Assessment Models',
+              description:
+                'Train and deploy per-series models showing R², 1/12-month residual value, model date, and release status.',
+              tags: ['Training', 'R² monitoring'],
+            },
+            {
+              name: 'Parameter Configuration',
+              description:
+                'Configure adjustment values, institutional/personal discounts, NEV, and operating-vehicle coefficients with immediate effect on results.',
+              tags: ['Business parameters', 'Discounts'],
+            },
+            {
+              name: 'Canary & Rollback',
+              description:
+                'Supports canary tests, online/offline switches, and date-based rollback to control release risk.',
+              tags: ['Canary release', 'Model rollback'],
+            },
+          ],
+        },
+        {
+          name: 'Data & Parameters',
+          summary: 'Download template → Upload data → Validate/sync → Version rollback',
+          features: [
+            {
+              name: 'Master Data Upload',
+              description:
+                'Upload brand, series, and model master data with validation, parsing, and persistence.',
+              tags: ['Excel upload', 'Validation'],
+            },
+            {
+              name: 'Vehicle Query',
+              description:
+                'Search vehicle master data by brand, series, and model, with created and modified timestamps.',
+              tags: ['Master data', 'Filtered query'],
+            },
+            {
+              name: 'Brand Coefficients',
+              description:
+                'Maintain residual coefficients by brand and algorithm, with updates and version rollback.',
+              tags: ['Brand coefficients', 'Algorithm scope'],
+            },
+            {
+              name: 'Templates & Rollback',
+              description:
+                'Standard upload templates and batch rollback reduce the impact of data mistakes.',
+              tags: ['Template download', 'Batch rollback'],
+            },
+          ],
+        },
+        {
+          name: 'Organization & Audit',
+          summary: 'Company/department → Users/roles → Permission matrix → Audit logs',
+          features: [
+            {
+              name: 'Companies & Departments',
+              description:
+                'Maintain company and department hierarchy with ownership, enable/disable, and organization changes.',
+              tags: ['Org structure', 'Tiered management'],
+            },
+            {
+              name: 'Users & Roles',
+              description:
+                'Manage accounts, roles, and data scopes with account enable/disable and approver settings.',
+              tags: ['RBAC', 'Account management'],
+            },
+            {
+              name: 'Permission Matrix',
+              description:
+                'Configure role permissions per module and action, enforced consistently across UI and APIs.',
+              tags: ['Feature permissions', 'API authorization'],
+            },
+            {
+              name: 'Audit Logs',
+              description:
+                'Covers login, evaluation, export, operation, user, company/department, data upload, and pre-assessment logs.',
+              tags: ['Audit trail', 'Full traceability'],
+            },
+          ],
+        },
+      ],
+      workflows: [
+        {
+          name: 'Residual Evaluation Flow',
+          steps: [
+            { title: 'Select Vehicle', description: 'Choose brand, series, and model step by step, then specify city and registration date.' },
+            { title: 'Enter Condition', description: 'Enter mileage; unreleased vehicles also require guide price and predicted age.' },
+            { title: 'Model Inference', description: 'The system matches a specialized/universal model and runs PMML inference.' },
+            { title: 'Results & Report', description: 'Show the residual value and monthly matrix, and export a PDF report when needed.' },
+          ],
+        },
+        {
+          name: 'Model Release Flow',
+          steps: [
+            { title: 'Upload Model', description: 'Upload a PMML model by brand, series, or model and register its scope.' },
+            { title: 'Configure Parameters', description: 'Set adjustment values, discounts, NEV, and operating-vehicle coefficients.' },
+            { title: 'Canary Test', description: 'Release to a small user group and validate outputs against business expectations.' },
+            { title: 'Release or Roll Back', description: 'Publish when confirmed; go offline and roll back by date if issues appear.' },
+          ],
+        },
+        {
+          name: 'Pre-Assessment Model Flow',
+          steps: [
+            { title: 'Select Series', description: 'Define the training scope by brand and series and check sample size and R².' },
+            { title: 'Train & Deploy', description: 'Trigger training and generate a dated pre-assessment model.' },
+            { title: 'Configure Parameters', description: 'Maintain series coefficients, thresholds, and residual-rate bounds.' },
+            { title: 'Canary Release', description: 'Go live after canary tests and monitor 1/12-month residual values.' },
+          ],
+        },
+        {
+          name: 'Data Maintenance Flow',
+          steps: [
+            { title: 'Download Template', description: 'Download the standard Excel template for the target data type.' },
+            { title: 'Upload Data', description: 'Upload brand, series, model, or coefficient data with format validation.' },
+            { title: 'Validate & Sync', description: 'Parse and persist data, then refresh the selectable scope on evaluation pages.' },
+            { title: 'Roll Back', description: 'Roll back to the previous version by batch when data issues are found.' },
           ],
         },
       ],
