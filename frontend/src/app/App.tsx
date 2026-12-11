@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import type { Locale, Profile, Project } from '../types/content'
 import { useLocale } from '../hooks/useLocale'
 import { useReveal } from '../hooks/useReveal'
-import { contentService } from '../services/contentService'
 import { fallbackProfiles, fallbackProjects } from '../data/fallbackContent'
 import { uiCopy } from '../data/uiCopy'
 import { SiteHeader } from '../components/layout/SiteHeader'
@@ -16,25 +14,8 @@ import { NotFoundPage } from '../pages/NotFoundPage'
 function AppContent() {
   const { locale, setLocale } = useLocale()
   const location = useLocation()
-  const [profile, setProfile] = useState<Profile>(fallbackProfiles[locale])
-  const [projects, setProjects] = useState<Project[]>(fallbackProjects[locale])
-
-  useEffect(() => {
-    setProfile(fallbackProfiles[locale])
-    setProjects(fallbackProjects[locale])
-    let active = true
-    contentService
-      .getProfile(locale)
-      .then((data) => active && setProfile(data))
-      .catch(() => {})
-    contentService
-      .getProjects(locale)
-      .then((data) => active && setProjects(data))
-      .catch(() => {})
-    return () => {
-      active = false
-    }
-  }, [locale])
+  const profile = fallbackProfiles[locale]
+  const projects = fallbackProjects[locale]
 
   useEffect(() => {
     document.documentElement.lang = locale

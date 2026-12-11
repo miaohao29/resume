@@ -33,4 +33,3 @@ export interface ProjectDesign {
   risks:DesignRisk[]
 }
 export interface Project { id:string; title:string; category:string; type:string; featured:boolean; background:string; problem:string; responsibilities:string[]; technologies:string[]; architecture:string[]; highlights:string[]; outcomes:string[]; source_evidence:{repository:string;note:string}; showcase?:ProjectShowcase }
-export type ApiResponse<T> = {success:true;data:T} | {success:false;error:{code:string;message:string}}
