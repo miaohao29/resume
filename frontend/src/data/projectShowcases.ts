@@ -11,6 +11,7 @@ const base = '/showcase/intelligent-proofreading'
 const agentBase = '/showcase/agent-platform'
 const ifrs9 = '/showcase/ifrs9-system'
 const rv = '/showcase/residual-value-management'
+const fuzzy = '/showcase/fuzzy-matching'
 
 export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> = {
   'zh-CN': {
@@ -973,6 +974,223 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
             { title: '上传数据', description: '上传品牌、车系、车型或系数数据，系统校验格式。' },
             { title: '同步生效', description: '解析入库并刷新评估页面可选范围。' },
             { title: '异常回滚', description: '发现数据问题时按批次回滚到上一版本。' },
+          ],
+        },
+      ],
+    },
+    'fuzzy-matching': {
+      eyebrow: 'SYSTEM / ARCHITECTURE',
+      heading: '系统架构',
+      modulesHeading: '四个核心模块',
+      intro:
+        '以下展示反欺诈模糊匹配系统的 SOA 分层架构与匹配算法链路（图源：系统设计文档）。系统面向电话、单位名称、公司地址、居住地址与户籍地址 5 类字段提供单条、批量与两两匹配能力，算法按数据类型分流，并依托 Redis 多级缓存与异步落库支撑高并发调用。',
+      shots: [
+        {
+          id: 'architecture',
+          label: 'SOA 系统架构',
+          src: `${fuzzy}/architecture.jpg`,
+          thumb: `${fuzzy}/architecture.thumb.jpg`,
+          caption:
+            'SOA 分层架构：应用层（Web / API）→ 服务层（单条与批量匹配、地址匹配引擎）→ 业务层（名称、地址、号码、缓存与日志）→ 数据层（MySQL、Redis），模块解耦、单一职责并通过异步处理支撑批量任务。',
+        },
+        {
+          id: 'algorithm',
+          label: '匹配算法链路',
+          src: `${fuzzy}/algorithm.jpg`,
+          thumb: `${fuzzy}/algorithm.thumb.jpg`,
+          caption:
+            '算法链路：数据输入 → 类型判定 → 分类处理。号码走精确匹配；名称走 N-gram 候选集、前置判别与五算法并行；地址走标准化、候选集、前置判别、五算法并行与数字核验，最终输出匹配结果。',
+        },
+      ],
+      modules: [
+        {
+          name: '匹配接口',
+          scope: '单条 · 批量 · 两两',
+          description:
+            '对电话、单位名称、公司地址、居住地址与户籍地址 5 类字段提供单条、批量与两两匹配接口，统一字段白名单、长度校验与异常兜底，批量任务支持部分成功返回。',
+          dimensions: [
+            { label: '接口入口', text: '/fuzzy、/fuzzy/single、/fuzzy/batch、/fuzzy/pair' },
+            { label: '批量策略', text: '按数据量动态分片 20/50/100/200 条，并发分片数按 CPU 核数 - 2 计算' },
+            { label: '返回口径', text: '命中 ID 与概率、决策结果、错误明细；部分成功返回 207' },
+          ],
+        },
+        {
+          name: '名称智能匹配',
+          scope: 'N-gram · 候选集 · 五算法',
+          description:
+            '单位名称经预处理、有效性校验与 N-gram 倒排索引召回候选，再对候选执行五类相似度算法加权打分，按文本长度自适应权重并以 91 分阈值决策。',
+          dimensions: [
+            { label: '候选召回', text: '2-gram 倒排索引，至少命中一半 N-gram 才进入候选集' },
+            { label: '相似度融合', text: 'ratio、partial_ratio、token_set、token_sort、WRatio 按文本长度加权' },
+            { label: '有效性过滤', text: '企业、机关、学校、医院、银行等后缀白名单，过滤无效名称' },
+          ],
+        },
+        {
+          name: '地址标准化核验',
+          scope: '解析 · 索引 · 数字核验',
+          description:
+            '地址先做繁简转换、特殊字符清理与关键词标准化，再解析为省、市、区县、乡镇、村居、道路、小区、详址八级结构；按层级索引逐级交集召回候选，最后用门牌数字核验修正得分。',
+          dimensions: [
+            { label: '结构化解析', text: '内置全国省市区县与乡镇街道数据，输出 8 个地址字段' },
+            { label: '逐级筛选', text: '按省 → 市 → 区县 → 乡镇 → 村居连续交集，遇空字段即停止' },
+            { label: '数字核验', text: '数字缺失或重叠率低于 70% 扣 19 分，地址阈值为 88' },
+          ],
+        },
+        {
+          name: '性能与数据同步',
+          scope: '缓存 · 并发 · 一致性',
+          description:
+            'Redis 同时承载匹配值缓存、N-gram 倒排与地址索引，配合分布式锁与异步批量落库；后台任务在启动时全量加载、运行期定期双向增量同步，并通过 Pub/Sub 广播缓存版本。',
+          dimensions: [
+            { label: '多级缓存', text: '值缓存、倒排索引、地址字段索引与候选集结果缓存' },
+            { label: '并发控制', text: 'Redis 分布式锁 + 双重检查，避免并发重复建档' },
+            { label: '数据一致性', text: '启动全量同步 + 定时增量同步 + 唯一键去重批量插入' },
+          ],
+        },
+      ],
+      groups: [
+        {
+          name: '匹配算法',
+          summary: '类型判定 → 预处理 → 候选召回 → 混合打分 → 决策',
+          features: [
+            {
+              name: '电话精确匹配',
+              description: '去除 +86 与非数字字符后精确比对，命中直接复用既有 ID，未命中生成新 ID 建档。',
+              tags: ['号码清洗', '精确匹配'],
+            },
+            {
+              name: 'N-gram 候选召回',
+              description: '以 2-gram 倒排索引召回潜在单位，至少匹配一半 N-gram 才进入候选，避免全量比对。',
+              tags: ['倒排索引', '候选集'],
+            },
+            {
+              name: '五算法动态加权',
+              description: 'ratio、partial、token_set、token_sort 与 WRatio 按平均文本长度选择权重，短文本偏重 WRatio，长文本偏重 ratio。',
+              tags: ['多算法', '动态权重'],
+            },
+            {
+              name: '地址数字核验',
+              description: '地址匹配叠加门牌数字校验，数字缺失或重叠不足 70% 时扣 19 分，降低同路不同号误配。',
+              tags: ['数字核验', '误配控制'],
+            },
+            {
+              name: '名称有效性过滤',
+              description: '按有限公司、集团、政府、学校、医院、银行等后缀白名单判断名称可建档性，过滤个体、自营等噪声。',
+              tags: ['白名单', '噪声过滤'],
+            },
+            {
+              name: '两两实时比对',
+              description: '两两接口跳过落库，直接对两条文本执行同一套预处理与混合匹配，返回概率与决策。',
+              tags: ['pair 接口', '实时比对'],
+            },
+          ],
+        },
+        {
+          name: '服务与性能',
+          summary: '动态分片 → 线程池并发 → 缓存命中 → 异步落库',
+          features: [
+            {
+              name: '动态批量分片',
+              description: '按记录数选择 20/50/100/200 条分片，并发分片数按 CPU 核数 - 2 计算，兼顾吞吐与稳定。',
+              tags: ['批处理', '动态分片'],
+            },
+            {
+              name: '线程池并发',
+              description: '全局线程池上限 8 个线程，单条任务 30 秒超时，分片异常隔离并返回错误明细。',
+              tags: ['ThreadPool', '超时隔离'],
+            },
+            {
+              name: 'Redis 多级缓存',
+              description: '匹配结果、候选集与地址索引全部落 Redis；地址解析器本地缓存重复地址的解析结果。',
+              tags: ['Redis', '缓存命中'],
+            },
+            {
+              name: '分布式锁',
+              description: '基于 Redis 的锁装饰器保证同一名称、号码或候选集在并发请求下只写入一次。',
+              tags: ['并发安全', '幂等'],
+            },
+            {
+              name: '异步批量落库',
+              description: '匹配结果先返回，新增记录交由数据库线程池批量插入，唯一键冲突自动跳过。',
+              tags: ['异步', '批量插入'],
+            },
+            {
+              name: '健康检查',
+              description: '/health 汇总 Redis、MySQL、线程池与运行时长状态，便于部署后巡检。',
+              tags: ['可观测', '运维'],
+            },
+          ],
+        },
+        {
+          name: '数据与部署',
+          summary: '缓存预热 → 增量同步 → 缓存广播 → 生产部署',
+          features: [
+            {
+              name: '五张业务表',
+              description: '单位名称、电话、公司地址、居住地址与户籍地址五张表，地址表拆分 8 个结构化字段并设置唯一键。',
+              tags: ['MySQL', '唯一约束'],
+            },
+            {
+              name: '启动全量同步',
+              description: '服务启动时清空并重建 Redis 缓存，按字段类型全量加载数据库记录并初始化 ID 生成器。',
+              tags: ['缓存预热', '全量同步'],
+            },
+            {
+              name: '定时增量同步',
+              description: '后台线程默认每 10 小时执行一次双向增量同步（回溯 2 小时），比对数据库与缓存记录数并补齐缺失数据。',
+              tags: ['增量同步', '一致性校验'],
+            },
+            {
+              name: '缓存更新广播',
+              description: '通过 Redis Pub/Sub 发布缓存版本，多实例订阅后感知缓存更新。',
+              tags: ['Pub/Sub', '多实例'],
+            },
+            {
+              name: '业务 ID 生成',
+              description: '按 G + 字段前缀 + 日期 + 7 位序号生成主键，7 位序号含机器号，单机每天上限 100 万。',
+              tags: ['ID 生成', '多机部署'],
+            },
+            {
+              name: '生产部署',
+              description: 'Nginx + Gunicorn(gevent) + Supervisor + Logrotate，提供 Linux 一键部署脚本与手工部署步骤。',
+              tags: ['Nginx', 'Gunicorn'],
+            },
+            {
+              name: '接口回归测试',
+              description: 'apiTest.py 覆盖单条、批量、两两与健康检查接口，支持部署后快速回归验证。',
+              tags: ['接口测试', '回归验证'],
+            },
+          ],
+        },
+      ],
+      workflows: [
+        {
+          name: '单条匹配流程',
+          steps: [
+            { title: '字段校验', description: '校验字段类型、字符串类型与长度范围（名称 5–50、地址 7–100、号码 7–20）。' },
+            { title: '数据预处理', description: '清理特殊字符与停用词、繁转简；地址解析为八级结构，号码仅保留数字。' },
+            { title: '候选召回', description: '号码查缓存；名称走 N-gram 倒排；地址按行政区划索引逐级交集。' },
+            { title: '混合打分', description: '对候选执行五算法加权，名称阈值 91、地址阈值 88；地址叠加数字核验扣分。' },
+            { title: '建档返回', description: '命中返回既有 ID；未命中生成新 ID，异步写入 MySQL 并更新 Redis 索引。' },
+          ],
+        },
+        {
+          name: '批量匹配流程',
+          steps: [
+            { title: '请求校验', description: '校验记录数组与字段白名单，统计总量与非法字段。' },
+            { title: '动态分片', description: '按记录数确定分片大小与最大并发分片数。' },
+            { title: '并发处理', description: '线程池逐条匹配，单条 30 秒超时，失败记录单独收集。' },
+            { title: '结果汇总', description: '汇总成功与失败数量，全部成功返回 200，部分成功返回 207。' },
+            { title: '异步落库', description: '收集新增记录批量插入，按唯一键跳过重复数据。' },
+          ],
+        },
+        {
+          name: '数据同步流程',
+          steps: [
+            { title: '启动预热', description: '清空 Redis 并按字段类型全量加载 MySQL 数据。' },
+            { title: '定时同步', description: '同步线程定期执行双向增量同步，补齐新增记录。' },
+            { title: '一致性校验', description: '比对数据库与缓存记录数，异常时记录日志并在下一轮重试。' },
+            { title: '缓存广播', description: '发布缓存版本消息，通知多实例更新。' },
           ],
         },
       ],
@@ -2018,6 +2236,223 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
             { title: 'Upload Data', description: 'Upload brand, series, model, or coefficient data with format validation.' },
             { title: 'Validate & Sync', description: 'Parse and persist data, then refresh the selectable scope on evaluation pages.' },
             { title: 'Roll Back', description: 'Roll back to the previous version by batch when data issues are found.' },
+          ],
+        },
+      ],
+    },
+    'fuzzy-matching': {
+      eyebrow: 'SYSTEM / ARCHITECTURE',
+      heading: 'System architecture',
+      modulesHeading: 'Four core modules',
+      intro:
+        'The diagrams below come from the system design deck: the SOA layered architecture and the matching algorithm pipeline. The service exposes single, batch, and pairwise matching for five field types—phone, company name, company address, residential address, and household-registration address—routes each data type through a dedicated algorithm path, and relies on Redis multi-level caching plus asynchronous persistence for high-concurrency calls.',
+      shots: [
+        {
+          id: 'architecture',
+          label: 'SOA Architecture',
+          src: `${fuzzy}/architecture.jpg`,
+          thumb: `${fuzzy}/architecture.thumb.jpg`,
+          caption:
+            'SOA layers: application (web and API) → service (single and batch matching, address engine) → business (name, address, phone, cache, and logging) → data (MySQL, Redis). Modules stay decoupled and single-purpose, with asynchronous processing for batch jobs.',
+        },
+        {
+          id: 'algorithm',
+          label: 'Matching Pipeline',
+          src: `${fuzzy}/algorithm.jpg`,
+          thumb: `${fuzzy}/algorithm.thumb.jpg`,
+          caption:
+            'Pipeline: input → type routing → per-type processing. Phones run exact matching; names run N-gram candidate recall, pre-judgment, and five parallel algorithms; addresses run standardization, candidate recall, pre-judgment, five parallel algorithms, and numeric verification before the final result.',
+        },
+      ],
+      modules: [
+        {
+          name: 'Matching APIs',
+          scope: 'Single · Batch · Pairwise',
+          description:
+            'Single, batch, and pairwise endpoints cover five field types—phone, company name, company address, residential address, and household-registration address—with a shared field whitelist, length validation, and error isolation; batch calls can return partial success.',
+          dimensions: [
+            { label: 'Endpoints', text: '/fuzzy, /fuzzy/single, /fuzzy/batch, /fuzzy/pair' },
+            { label: 'Batching', text: '20/50/100/200-record shards; concurrent shards = CPU cores − 2' },
+            { label: 'Responses', text: 'Matched ID and probability, decision, error details; HTTP 207 on partial success' },
+          ],
+        },
+        {
+          name: 'Intelligent Name Matching',
+          scope: 'N-gram · Candidates · Five metrics',
+          description:
+            'Company names are normalized, validated, and recalled through a 2-gram inverted index; candidates are scored by five similarity metrics with length-adaptive weights and a 91-point decision threshold.',
+          dimensions: [
+            { label: 'Recall', text: '2-gram inverted index; at least half of the N-grams must match' },
+            { label: 'Scoring', text: 'ratio, partial_ratio, token_set, token_sort, and WRatio weighted by text length' },
+            { label: 'Validation', text: 'Suffix whitelist for companies, agencies, schools, hospitals, and banks filters invalid names' },
+          ],
+        },
+        {
+          name: 'Address Standardization',
+          scope: 'Parsing · Index · Numeric check',
+          description:
+            'Addresses are converted to simplified Chinese, cleaned, and normalized, then parsed into eight levels—province, city, county, town, village, road, community, and detail; hierarchical indexes narrow the candidates and house-number verification adjusts the score.',
+          dimensions: [
+            { label: 'Structured parsing', text: 'Built-in national province, city, county, and town data with eight output fields' },
+            { label: 'Progressive filtering', text: 'Consecutive intersections province → city → county → town → village, stopping at the first empty field' },
+            { label: 'Numeric check', text: 'Missing digits or an overlap below 70% subtract 19 points; the address threshold is 88' },
+          ],
+        },
+        {
+          name: 'Performance & Sync',
+          scope: 'Cache · Concurrency · Consistency',
+          description:
+            'Redis holds match values, N-gram inverted indexes, and address indexes; distributed locks and asynchronous batch inserts protect concurrency, while startup full sync, periodic incremental sync, and Pub/Sub cache notifications keep instances consistent.',
+          dimensions: [
+            { label: 'Multi-level cache', text: 'Value cache, inverted index, address-field index, and candidate-set cache' },
+            { label: 'Concurrency', text: 'Redis distributed locks with double-checked writes prevent duplicate records' },
+            { label: 'Consistency', text: 'Startup full sync, scheduled incremental sync, and unique-key batch inserts' },
+          ],
+        },
+      ],
+      groups: [
+        {
+          name: 'Matching algorithms',
+          summary: 'Type routing → preprocessing → candidate recall → hybrid scoring → decision',
+          features: [
+            {
+              name: 'Exact phone matching',
+              description: 'Strips +86 and non-digit characters, then compares exactly; hits reuse the existing ID, while misses create a new record.',
+              tags: ['Phone cleanup', 'Exact match'],
+            },
+            {
+              name: 'N-gram candidate recall',
+              description: 'A 2-gram inverted index recalls potential companies; at least half of the N-grams must match before a candidate is scored, avoiding full scans.',
+              tags: ['Inverted index', 'Candidate set'],
+            },
+            {
+              name: 'Length-adaptive weighting',
+              description: 'ratio, partial_ratio, token_set, token_sort, and WRatio are weighted by average text length: short text favors WRatio, long text favors ratio.',
+              tags: ['Five metrics', 'Adaptive weights'],
+            },
+            {
+              name: 'House-number verification',
+              description: 'Address scoring adds a numeric check; missing digits or an overlap below 70% subtracts 19 points to reduce same-road wrong-number matches.',
+              tags: ['Numeric check', 'False-match control'],
+            },
+            {
+              name: 'Name validity filtering',
+              description: 'A suffix whitelist (company, group, government, school, hospital, bank, and similar) decides whether a name can be stored, filtering noise such as sole proprietors.',
+              tags: ['Whitelist', 'Noise filtering'],
+            },
+            {
+              name: 'Pairwise comparison',
+              description: 'The pairwise endpoint skips persistence and applies the same preprocessing and hybrid scoring to two texts, returning probability and decision.',
+              tags: ['Pair endpoint', 'Real-time'],
+            },
+          ],
+        },
+        {
+          name: 'Service & performance',
+          summary: 'Dynamic sharding → thread pool → cache hits → async persistence',
+          features: [
+            {
+              name: 'Dynamic batch sharding',
+              description: 'Record volume selects 20/50/100/200-record shards, and concurrent shards are set to CPU cores minus two to balance throughput and stability.',
+              tags: ['Batch', 'Dynamic shards'],
+            },
+            {
+              name: 'Thread pool concurrency',
+              description: 'The global pool caps at eight threads with a 30-second timeout per record; shard failures are isolated and returned as error details.',
+              tags: ['ThreadPool', 'Timeout isolation'],
+            },
+            {
+              name: 'Redis multi-level cache',
+              description: 'Match results, candidate sets, and address indexes live in Redis; the address parser also caches repeated parsing results locally.',
+              tags: ['Redis', 'Cache hits'],
+            },
+            {
+              name: 'Distributed locks',
+              description: 'A Redis lock decorator ensures the same name, phone number, or candidate set is written only once under concurrency.',
+              tags: ['Concurrency safety', 'Idempotency'],
+            },
+            {
+              name: 'Asynchronous batch persistence',
+              description: 'Responses return before persistence; new records are batch-inserted by a database thread pool and unique-key conflicts are skipped.',
+              tags: ['Async', 'Batch insert'],
+            },
+            {
+              name: 'Health check',
+              description: 'The /health endpoint reports Redis, MySQL, thread-pool, and uptime status for post-deployment inspection.',
+              tags: ['Observability', 'Operations'],
+            },
+          ],
+        },
+        {
+          name: 'Data & deployment',
+          summary: 'Cache warm-up → incremental sync → cache broadcast → production deployment',
+          features: [
+            {
+              name: 'Five business tables',
+              description: 'Five tables cover company names, phones, company addresses, residential addresses, and household-registration addresses; address tables split eight structured fields and enforce unique keys.',
+              tags: ['MySQL', 'Unique keys'],
+            },
+            {
+              name: 'Startup full sync',
+              description: 'On startup the service clears and rebuilds Redis, loads every field type from MySQL, and initializes the ID generator.',
+              tags: ['Cache warm-up', 'Full sync'],
+            },
+            {
+              name: 'Scheduled incremental sync',
+              description: 'A background thread runs a bidirectional incremental sync every ten hours (looking back two hours), compares database and cache counts, and backfills missing data.',
+              tags: ['Incremental sync', 'Consistency check'],
+            },
+            {
+              name: 'Cache update broadcast',
+              description: 'Redis Pub/Sub publishes cache versions so multiple instances observe updates.',
+              tags: ['Pub/Sub', 'Multi-instance'],
+            },
+            {
+              name: 'Business ID generation',
+              description: 'IDs follow G + field prefix + date + seven-digit sequence, where the sequence carries the machine number and supports one million IDs per machine per day.',
+              tags: ['ID generation', 'Multi-machine'],
+            },
+            {
+              name: 'Production deployment',
+              description: 'Nginx + Gunicorn (gevent) + Supervisor + Logrotate, with a one-click Linux deployment script and manual steps.',
+              tags: ['Nginx', 'Gunicorn'],
+            },
+            {
+              name: 'API regression tests',
+              description: 'apiTest.py covers single, batch, pairwise, and health-check endpoints for quick post-deployment regression.',
+              tags: ['API tests', 'Regression'],
+            },
+          ],
+        },
+      ],
+      workflows: [
+        {
+          name: 'Single-record matching flow',
+          steps: [
+            { title: 'Field validation', description: 'Validate field type, string type, and length ranges (names 5–50, addresses 7–100, phones 7–20).' },
+            { title: 'Preprocessing', description: 'Clean special characters and stop words and convert to simplified Chinese; parse addresses into eight levels and keep digits only for phones.' },
+            { title: 'Candidate recall', description: 'Phones check the cache; names use the N-gram inverted index; addresses intersect administrative indexes level by level.' },
+            { title: 'Hybrid scoring', description: 'Score candidates with five weighted metrics; name threshold is 91 and address threshold is 88, with address numeric verification applied.' },
+            { title: 'Persist or return', description: 'Return the existing ID on a hit; on a miss, create a new ID, persist asynchronously to MySQL, and update Redis indexes.' },
+          ],
+        },
+        {
+          name: 'Batch matching flow',
+          steps: [
+            { title: 'Request validation', description: 'Validate the record array and field whitelist, then count records and invalid fields.' },
+            { title: 'Dynamic sharding', description: 'Choose shard size and maximum concurrent shards from the record count.' },
+            { title: 'Concurrent processing', description: 'Match records in the thread pool with a 30-second timeout and collect failures separately.' },
+            { title: 'Result aggregation', description: 'Summarize successes and failures; return 200 when all succeed and 207 on partial success.' },
+            { title: 'Async persistence', description: 'Batch-insert new records and skip duplicates by unique key.' },
+          ],
+        },
+        {
+          name: 'Data sync flow',
+          steps: [
+            { title: 'Warm-up', description: 'Clear Redis and load all MySQL data by field type.' },
+            { title: 'Scheduled sync', description: 'The sync thread runs bidirectional incremental sync and backfills new records.' },
+            { title: 'Consistency check', description: 'Compare database and cache counts; log anomalies and retry on the next round.' },
+            { title: 'Cache broadcast', description: 'Publish a cache version message so all instances refresh.' },
           ],
         },
       ],
