@@ -260,6 +260,7 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
       ],
     },
     'agent-platform': {
+      modulesHeading: '四个核心模块',
       intro:
         '以下界面截取自部署在中国科学院上海应用物理研究所的 TMSR 智能体平台。平台以钍基熔盐堆科研智能体工作台的形式运行，这里保留首页、核心功能与应用场景、Agent 仓库与 MCP 空间四个界面。',
       shots: [
@@ -510,6 +511,7 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
       ],
     },
     'ifrs9-system': {
+      modulesHeading: '四个核心模块',
       intro:
         '以下界面截取自 IFRS9 系统真实运行的构建版本。系统覆盖原始数据、执行计算、结果数据与用户日志四个区域，这里保留首页与执行计算入口，其余功能按需展开。',
       shots: [
@@ -742,6 +744,7 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
       ],
     },
     'residual-value-management': {
+      modulesHeading: '四个核心模块',
       intro:
         '以下界面截取自真实运行的残值管理系统「星值引擎」。系统覆盖残值评估、模型部署、预评模型、基础数据与权限审计，这里保留首页、评估工作台、专用模型部署与预评模型四个界面，完整功能按需展开。',
       shots: [
@@ -1501,6 +1504,7 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
       ],
     },
     'agent-platform': {
+      modulesHeading: 'Four core modules',
       intro:
         'Screens are captured from the TMSR Agent Platform deployed at the Shanghai Institute of Applied Physics, CAS, where it runs as a thorium molten-salt reactor research agent workbench. Four interfaces are kept here: the homepage, core features and scenarios, the Agent repository, and the MCP space.',
       shots: [
@@ -1754,6 +1758,7 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
       ],
     },
     'ifrs9-system': {
+      modulesHeading: 'Four core modules',
       intro:
         'Screens are captured from the running build of the IFRS9 System. The system covers raw data, calculations, results, and user/log management; the homepage and calculation entry are kept here, and the remaining functions expand on demand.',
       shots: [
@@ -1986,6 +1991,7 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
       ],
     },
     'residual-value-management': {
+      modulesHeading: 'Four core modules',
       intro:
         'Screens are captured from the running Residual Value Management System (StarVal Engine). The system covers residual evaluation, model deployment, pre-assessment models, master data, permissions, and audit; four screens are kept here — homepage, evaluation workbench, specialized model deployment, and pre-assessment models — with the full feature set expanding below.',
       shots: [
