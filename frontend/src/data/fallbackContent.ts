@@ -14,7 +14,7 @@ export const fallbackProfiles: Record<Locale, Profile> = { 'zh-CN': {
       {"label": "大模型应用", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
     ]},
     {"name": "模型部署与服务", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},
-    {"name": "系统开发与运维", "technologies": ["Python", "Vue 3", "Linux", "Git", "CI/CD", "Prometheus"]}
+    {"name": "系统开发与运维", "technologies": ["Python", "C", "Java", "MATLAB", "Vue 3", "React", "Flask", "FastAPI", "Linux", "Git", "Grafana"]}
   ],
   "experience": [
     {
@@ -89,7 +89,7 @@ export const fallbackProfiles: Record<Locale, Profile> = { 'zh-CN': {
       {"label": "LLM Applications", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
     ]},
     {"name": "Model Deployment & Serving", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},
-    {"name": "System Development & Ops", "technologies": ["Python", "Vue 3", "Linux", "Git", "CI/CD", "Prometheus"]}
+    {"name": "System Development & Ops", "technologies": ["Python", "C", "Java", "MATLAB", "Vue 3", "React", "Flask", "FastAPI", "Linux", "Git", "Grafana"]}
   ],
   "experience": [
     {
