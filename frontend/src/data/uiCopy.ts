@@ -68,6 +68,7 @@ export interface UiCopy {
     back: string
     projectLabel: string
     status: string
+    background: string
     problem: string
     highlights: string
     outcomes: string
@@ -170,6 +171,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       back: '返回项目经历',
       projectLabel: '项目',
       status: '已上线',
+      background: '项目背景',
       problem: '问题与目标',
       highlights: '核心亮点',
       outcomes: '成果',
@@ -283,6 +285,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       back: 'BACK TO PROJECTS',
       projectLabel: 'PROJECT',
       status: 'LIVE',
+      background: 'Project background',
       problem: 'Problem & goal',
       highlights: 'Highlights',
       outcomes: 'Outcomes',

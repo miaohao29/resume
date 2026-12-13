@@ -32,4 +32,4 @@ export interface ProjectDesign {
   risksSummary:string
   risks:DesignRisk[]
 }
-export interface Project { id:string; title:string; category:string; type:string; featured:boolean; background:string; problem:string; responsibilities:string[]; technologies:string[]; architecture:string[]; highlights:string[]; outcomes:string[]; source_evidence:{repository:string;note:string}; showcase?:ProjectShowcase }
+export interface Project { id:string; title:string; category:string; type:string; featured:boolean; background:string; backgroundDetail?:string[]; problem:string; responsibilities:string[]; technologies:string[]; architecture:string[]; highlights:string[]; outcomes:string[]; source_evidence:{repository:string;note:string}; showcase?:ProjectShowcase }

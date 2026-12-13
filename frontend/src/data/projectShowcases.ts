@@ -12,6 +12,7 @@ const agentBase = '/showcase/agent-platform'
 const ifrs9 = '/showcase/ifrs9-system'
 const rv = '/showcase/residual-value-management'
 const fuzzy = '/showcase/fuzzy-matching'
+const risk = '/showcase/risk-strategy-mining'
 
 export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> = {
   'zh-CN': {
@@ -1194,6 +1195,203 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
             { title: '定时同步', description: '同步线程定期执行双向增量同步，补齐新增记录。' },
             { title: '一致性校验', description: '比对数据库与缓存记录数，异常时记录日志并在下一轮重试。' },
             { title: '缓存广播', description: '发布缓存版本消息，通知多实例更新。' },
+          ],
+        },
+      ],
+    },
+    'risk-strategy-mining': {
+      intro:
+        '以下界面截取自真实运行的风险策略挖掘平台。页面只保留工作台、挖掘工作台、任务详情与候选规则四个界面，功能清单按需展开。',
+      shots: [
+        {
+          id: 'overview',
+          label: '工作台概览',
+          src: `${risk}/overview.jpg`,
+          thumb: `${risk}/overview.thumb.jpg`,
+          caption: '工作台：用户、部门、角色与菜单规模，最近操作审计与平台版本信息。',
+        },
+        {
+          id: 'workbench',
+          label: '挖掘工作台',
+          src: `${risk}/workbench.jpg`,
+          thumb: `${risk}/workbench.thumb.jpg`,
+          caption: '挖掘工作台按「数据 → 特征 → 挖掘 → 组合 → 汇总」分段配置，任务参数以快照冻结，保证结果可复现。',
+        },
+        {
+          id: 'detail',
+          label: '任务详情与最优组合',
+          src: `${risk}/detail.jpg`,
+          thumb: `${risk}/detail.thumb.jpg`,
+          caption: '任务完成后输出结果摘要与最优组合：逐条规则累计命中率、Lift、召回与边际增益，并附特征重要性、组合权衡与精确率-召回率曲线。',
+        },
+        {
+          id: 'candidates',
+          label: '候选规则明细',
+          src: `${risk}/candidates.jpg`,
+          thumb: `${risk}/candidates.thumb.jpg`,
+          caption: '候选规则池标注单特征、交叉特征与树模型来源，展示命中数、命中率、坏率、Lift、精确率、召回率与 F1，支持按表达式与来源筛选。',
+        },
+      ],
+      modules: [
+        {
+          name: '数据管理',
+          scope: '样本接入与质量画像',
+          description:
+            '上传 CSV/TSV/XLSX/JSON 样本，自动完成编码探测、字段元数据登记、质量画像与样本快照，为后续挖掘提供统一口径。',
+          dimensions: [
+            { label: '数据集接入', text: '多格式上传、编码与分隔符探测、字段类型识别' },
+            { label: '质量画像', text: '缺失、常量、近似唯一与高缺失字段自动标记' },
+            { label: '样本快照', text: '目标列与坏率统计，大样本按参数采样并记录种子' },
+          ],
+        },
+        {
+          name: '特征工程',
+          scope: '变量分析、分箱与衍生',
+          description:
+            '对候选变量做分箱与区分度分析，按 IV 阈值筛选特征，并通过冻结特征集锁定特征列表、衍生规格与统计口径。',
+          dimensions: [
+            { label: '变量分析', text: 'IV、KS、AUC、PSI 与分箱明细' },
+            { label: '特征衍生', text: '交叉（乘/除）、比率、多项式与对数四类衍生' },
+            { label: '特征集冻结', text: '不可变版本，供挖掘与评估共用同一口径' },
+          ],
+        },
+        {
+          name: '规则挖掘',
+          scope: '单特征、交叉与树模型规则',
+          description:
+            '按单特征、交叉特征与树模型三条路径生成候选规则，树路径自动转为 AND 条件，候选池经训练集复评、去重与截断后收敛。',
+          dimensions: [
+            { label: '单特征规则', text: '分箱阈值与「为缺失」分支，输出方向与阈值' },
+            { label: '交叉特征规则', text: '多变量组合，按 Lift 与命中数过滤低效组合' },
+            { label: '树模型规则', text: 'DT / RF / GBDT / 卡方 / 信息增益五种准则' },
+          ],
+        },
+        {
+          name: '评估与策略',
+          scope: '组合评分、策略版本与报告',
+          description:
+            '组合搜索以高 Lift 规则为种子逐层扩展，按五类目标输出排名与 PR 曲线；验证后的组冻结为策略版本，支持发布、回滚与报告导出。',
+          dimensions: [
+            { label: '多目标排名', text: 'F1 / TOP_LIFT / COMPOSITE / MAX_LIFT / MIN_HIT' },
+            { label: '规则评估', text: '训练 / 测试 / OOT 指标与周期稳定性' },
+            { label: '策略沉淀', text: '策略卡版本发布、回滚、版本差异与 ABTest' },
+          ],
+        },
+      ],
+      groups: [
+        {
+          name: '数据管理',
+          summary: '上传 → 编码探测 → 质量画像 → 样本快照',
+          features: [
+            {
+              name: '数据集上传',
+              description: '支持 CSV/TSV/XLSX/JSON，自动探测编码、分隔符与字段类型，登记行数、列数、目标列与文件指纹。',
+              tags: ['多格式', '编码探测'],
+            },
+            {
+              name: '数据质量画像',
+              description: '统计缺失率、常量列、近似唯一列与高缺失字段，给出质量分与清洗建议，问题字段可在挖掘前直接剔除。',
+              tags: ['质量分', '缺失分析'],
+            },
+            {
+              name: '样本快照',
+              description: '记录目标列、坏率与采样参数；样本超过阈值时自动采样并保留随机种子，保证重跑口径一致。',
+              tags: ['目标列', '可复现'],
+            },
+          ],
+        },
+        {
+          name: '特征工程',
+          summary: '变量分析 → 分箱 → 衍生 → 特征集冻结',
+          features: [
+            {
+              name: '变量分析',
+              description: '对候选变量计算 IV、KS、AUC、PSI 与分箱明细，按 IV 阈值与最大特征数筛选入模变量。',
+              tags: ['IV / KS', '分箱'],
+            },
+            {
+              name: '特征衍生',
+              description: '支持交叉（乘/除）、比率、多项式与对数四类衍生方式，衍生规格随特征集一起冻结。',
+              tags: ['特征衍生', '规格冻结'],
+            },
+            {
+              name: '特征集冻结',
+              description: '冻结特征列表、衍生规格与统计口径，形成不可变版本，挖掘与评估引用同一版本以保证结果可比较。',
+              tags: ['版本化', '口径一致'],
+            },
+          ],
+        },
+        {
+          name: '规则挖掘',
+          summary: '单特征 → 交叉 → 树模型 → 候选池收敛',
+          features: [
+            {
+              name: '单特征规则',
+              description: '按分箱阈值生成 FR 规则，并补充「为缺失」分支，输出规则方向、阈值与命中样本数。',
+              tags: ['单特征', 'FR 规则'],
+            },
+            {
+              name: '交叉特征规则',
+              description: '多变量组合生成交叉规则，按 Lift 双向阈值、最小命中数与最大候选数过滤低效组合。',
+              tags: ['交叉特征', '规则过滤'],
+            },
+            {
+              name: '树模型规则',
+              description: '用 numpy 实现深度受限 CART，支持决策树、随机森林、GBDT、卡方与信息增益五种准则，叶路径自动转为 AND 条件规则。',
+              tags: ['CART', 'DT / RF / GBDT'],
+            },
+            {
+              name: '候选池收敛',
+              description: '训练集复评、表达式去重、Lift 双向阈值与最大候选数截断，抑制过拟合候选进入组合搜索。',
+              tags: ['去重', '过拟合抑制'],
+            },
+          ],
+        },
+        {
+          name: '评估与策略',
+          summary: '组合排名 → 规则评估 → 策略版本 → 报告',
+          features: [
+            {
+              name: '组合排名',
+              description: '以高 Lift 规则为种子逐层 OR 扩展，自动剔除被覆盖的冗余规则，按五类目标排名并输出组合散点与 PR 曲线。',
+              tags: ['多目标', 'PR 曲线'],
+            },
+            {
+              name: '规则增益矩阵',
+              description: '两两计算「在策略 A 之后叠加策略 B 还能多拦截多少坏样本」，用增量 Lift 与增量召回确定规则上线顺序。',
+              tags: ['增量 Lift', '上线顺序'],
+            },
+            {
+              name: '规则评估',
+              description: '在训练、测试与 OOT 集上复核指标，检查规则相关性与周期稳定性，沉淀可上线策略。',
+              tags: ['训练 / 测试', '稳定性'],
+            },
+            {
+              name: '策略版本与报告',
+              description: '策略卡发布、回滚与版本差异；生成画像、挖掘、评估与策略报告，支持 HTML 预览与多格式异步导出。',
+              tags: ['版本管理', 'HTML / PDF'],
+            },
+          ],
+        },
+      ],
+      workflows: [
+        {
+          name: '规则挖掘全流程',
+          steps: [
+            { title: '选择数据与特征', description: '选择就绪数据集与冻结特征集，填写任务名称与任务类型。' },
+            { title: '配置挖掘参数', description: '设置 IV 阈值、Lift 双向阈值、缺失处理、采样、衍生、切分比例与随机种子。' },
+            { title: '执行规则挖掘', description: '依次执行单特征、交叉与树模型挖掘，候选池经训练集复评、去重与截断收敛。' },
+            { title: '组合搜索与排名', description: '从高 Lift 种子逐层扩展组合，按目标函数排名并生成 PR 曲线与组合散点。' },
+            { title: '结果汇总', description: '输出最优组合、候选规则明细、树模型重要性与测试集指标，参数快照随任务落库。' },
+          ],
+        },
+        {
+          name: '策略沉淀流程',
+          steps: [
+            { title: '选定组合', description: '从组合排名中选定目标组合，核对累计命中率、Lift 与边际增益。' },
+            { title: '规则评估', description: '在训练 / 测试 / OOT 上复核指标与稳定性，检查规则相关性与增量贡献。' },
+            { title: '冻结版本', description: '把组合冻结为策略卡版本，记录版本差异与预期影响。' },
+            { title: '发布与回溯', description: '发布策略版本并支持回滚，配套 ABTest 实验与报告导出。' },
           ],
         },
       ],
@@ -2459,6 +2657,203 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
             { title: 'Scheduled sync', description: 'The sync thread runs bidirectional incremental sync and backfills new records.' },
             { title: 'Consistency check', description: 'Compare database and cache counts; log anomalies and retry on the next round.' },
             { title: 'Cache broadcast', description: 'Publish a cache version message so all instances refresh.' },
+          ],
+        },
+      ],
+    },
+    'risk-strategy-mining': {
+      intro:
+        'Screens are captured from the running Risk Strategy Mining Platform. Only the dashboard, mining workbench, task detail, and candidate rules are kept here; the full feature list expands on demand.',
+      shots: [
+        {
+          id: 'overview',
+          label: 'Dashboard overview',
+          src: `${risk}/overview.jpg`,
+          thumb: `${risk}/overview.thumb.jpg`,
+          caption: 'Dashboard: user, department, role, and menu counts, recent operations, and platform version.',
+        },
+        {
+          id: 'workbench',
+          label: 'Mining workbench',
+          src: `${risk}/workbench.jpg`,
+          thumb: `${risk}/workbench.thumb.jpg`,
+          caption: 'The workbench configures the pipeline in stages (data → features → mining → combination → summary), with task parameters frozen as snapshots for reproducibility.',
+        },
+        {
+          id: 'detail',
+          label: 'Task detail and best rule set',
+          src: `${risk}/detail.jpg`,
+          thumb: `${risk}/detail.thumb.jpg`,
+          caption: 'A completed run reports the summary and best rule set with per-rule cumulative hit rate, lift, recall, and marginal gain, plus feature importance, the hit-rate/lift trade-off, and the precision-recall curve.',
+        },
+        {
+          id: 'candidates',
+          label: 'Candidate rules',
+          src: `${risk}/candidates.jpg`,
+          thumb: `${risk}/candidates.thumb.jpg`,
+          caption: 'Candidate rules are tagged by source (single feature, cross feature, tree), with hit count, hit rate, bad rate, lift, precision, recall, and F1, filterable by expression and source.',
+        },
+      ],
+      modules: [
+        {
+          name: 'Data management',
+          scope: 'Sample ingestion and quality profiling',
+          description:
+            'Upload CSV/TSV/XLSX/JSON samples and get encoding detection, field metadata, quality profiling, and a sample snapshot under one consistent definition.',
+          dimensions: [
+            { label: 'Dataset intake', text: 'Multi-format upload, encoding and delimiter detection, field typing' },
+            { label: 'Quality profile', text: 'Flags missing, constant, near-unique, and high-missing fields' },
+            { label: 'Sample snapshot', text: 'Target column and bad rate, with seeded sampling for large files' },
+          ],
+        },
+        {
+          name: 'Feature engineering',
+          scope: 'Variable analysis, binning, and derivation',
+          description:
+            'Bin and score candidate variables, filter features by IV threshold, and freeze the feature list, derivation specs, and statistical definitions in a feature set.',
+          dimensions: [
+            { label: 'Variable analysis', text: 'IV, KS, AUC, PSI, and binning detail' },
+            { label: 'Feature derivation', text: 'Cross (multiply/divide), ratio, polynomial, and log' },
+            { label: 'Feature set freeze', text: 'Immutable version shared by mining and evaluation' },
+          ],
+        },
+        {
+          name: 'Rule mining',
+          scope: 'Single-feature, cross-feature, and tree rules',
+          description:
+            'Generate candidates along three paths and turn tree leaf paths into AND conditions; the candidate pool converges through re-scoring, deduplication, and truncation.',
+          dimensions: [
+            { label: 'Single-feature rules', text: 'Bin thresholds and missing branches with direction and cutoff' },
+            { label: 'Cross-feature rules', text: 'Multi-variable combinations filtered by lift and hit count' },
+            { label: 'Tree rules', text: 'DT / RF / GBDT / chi-square / information-gain criteria' },
+          ],
+        },
+        {
+          name: 'Evaluation and strategy',
+          scope: 'Rule-set scoring, strategy versions, and reports',
+          description:
+            'Rule-set search expands layer by layer from high-lift seeds and ranks five objectives with PR curves; validated sets freeze into strategy versions for release, rollback, and reporting.',
+          dimensions: [
+            { label: 'Multi-objective ranking', text: 'F1 / TOP_LIFT / COMPOSITE / MAX_LIFT / MIN_HIT' },
+            { label: 'Rule evaluation', text: 'Train / test / OOT metrics and period stability' },
+            { label: 'Strategy release', text: 'Strategy card versions, rollback, version diff, ABTest' },
+          ],
+        },
+      ],
+      groups: [
+        {
+          name: 'Data management',
+          summary: 'Upload → encoding detection → quality profile → sample snapshot',
+          features: [
+            {
+              name: 'Dataset upload',
+              description: 'Supports CSV/TSV/XLSX/JSON with automatic encoding, delimiter, and field-type detection, recording row and column counts, target column, and file fingerprint.',
+              tags: ['Multi-format', 'Encoding detection'],
+            },
+            {
+              name: 'Data quality profile',
+              description: 'Measures missing rates, constant columns, near-unique columns, and high-missing fields, scoring quality and flagging fields to drop before mining.',
+              tags: ['Quality score', 'Missing analysis'],
+            },
+            {
+              name: 'Sample snapshot',
+              description: 'Records the target column, bad rate, and sampling parameters; oversized samples are sampled with a stored random seed so reruns stay consistent.',
+              tags: ['Target column', 'Reproducible'],
+            },
+          ],
+        },
+        {
+          name: 'Feature engineering',
+          summary: 'Variable analysis → binning → derivation → frozen feature set',
+          features: [
+            {
+              name: 'Variable analysis',
+              description: 'Computes IV, KS, AUC, PSI, and binning detail for each candidate, then selects features by IV threshold and maximum feature count.',
+              tags: ['IV / KS', 'Binning'],
+            },
+            {
+              name: 'Feature derivation',
+              description: 'Supports cross (multiply/divide), ratio, polynomial, and log derivations; derivation specs freeze together with the feature set.',
+              tags: ['Derivation', 'Frozen specs'],
+            },
+            {
+              name: 'Feature set freeze',
+              description: 'Freezes the feature list, derivation specs, and definitions into an immutable version that mining and evaluation both reference.',
+              tags: ['Versioned', 'Consistent definition'],
+            },
+          ],
+        },
+        {
+          name: 'Rule mining',
+          summary: 'Single feature → cross feature → tree models → candidate convergence',
+          features: [
+            {
+              name: 'Single-feature rules',
+              description: 'Builds FR rules from bin thresholds plus missing-value branches, with direction, cutoff, and hit counts.',
+              tags: ['Single feature', 'FR rules'],
+            },
+            {
+              name: 'Cross-feature rules',
+              description: 'Combines multiple variables into cross rules and filters weak ones by two-sided lift thresholds, minimum hits, and a candidate cap.',
+              tags: ['Cross feature', 'Rule filtering'],
+            },
+            {
+              name: 'Tree rules',
+              description: 'A numpy implementation of depth-limited CART supports decision trees, random forests, GBDT, chi-square, and information gain, converting leaf paths into AND conditions.',
+              tags: ['CART', 'DT / RF / GBDT'],
+            },
+            {
+              name: 'Candidate convergence',
+              description: 'Training-set re-scoring, expression deduplication, two-sided lift thresholds, and truncation keep overfit candidates out of rule-set search.',
+              tags: ['Deduplication', 'Overfit control'],
+            },
+          ],
+        },
+        {
+          name: 'Evaluation and strategy',
+          summary: 'Rule-set ranking → rule evaluation → strategy version → report',
+          features: [
+            {
+              name: 'Rule-set ranking',
+              description: 'Expands OR combinations layer by layer from high-lift seeds, drops rules already covered, ranks five objectives, and exports the combination scatter and PR curve.',
+              tags: ['Multi-objective', 'PR curve'],
+            },
+            {
+              name: 'Rule gain matrix',
+              description: 'Quantifies how many more bad samples rule B catches after rule A, using incremental lift and recall to decide rollout order.',
+              tags: ['Incremental lift', 'Rollout order'],
+            },
+            {
+              name: 'Rule evaluation',
+              description: 'Rechecks train, test, and OOT metrics, rule correlation, and period stability before a rule set is released.',
+              tags: ['Train / test', 'Stability'],
+            },
+            {
+              name: 'Strategy versions and reports',
+              description: 'Strategy cards support release, rollback, and version diff; profile, mining, evaluation, and strategy reports render to HTML and export asynchronously in multiple formats.',
+              tags: ['Versioning', 'HTML / PDF'],
+            },
+          ],
+        },
+      ],
+      workflows: [
+        {
+          name: 'End-to-end mining run',
+          steps: [
+            { title: 'Select data and features', description: 'Pick a ready dataset and a frozen feature set, then name the task and choose its type.' },
+            { title: 'Configure parameters', description: 'Set IV and two-sided lift thresholds, missing handling, sampling, derivation, split ratios, and random seed.' },
+            { title: 'Run rule mining', description: 'Run single-feature, cross-feature, and tree mining in sequence; re-score, deduplicate, and truncate the candidate pool.' },
+            { title: 'Search and rank rule sets', description: 'Expand combinations from high-lift seeds, rank objectives, and build PR curves and the combination scatter.' },
+            { title: 'Summarize results', description: 'Report the best rule set, candidate detail, tree feature importance, and test metrics, with the parameter snapshot persisted.' },
+          ],
+        },
+        {
+          name: 'Strategy release flow',
+          steps: [
+            { title: 'Pick a rule set', description: 'Choose a target combination and check cumulative hit rate, lift, and marginal gain.' },
+            { title: 'Evaluate rules', description: 'Recheck train/test/OOT metrics and stability, including rule correlation and incremental contribution.' },
+            { title: 'Freeze a version', description: 'Freeze the combination into a strategy card version with version diff and expected impact.' },
+            { title: 'Release and trace', description: 'Release the version with rollback support, backed by ABTest experiments and report export.' },
           ],
         },
       ],

@@ -35,6 +35,17 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
 
       <div className="detail-grid">
         <section className="detail-main" data-reveal>
+          {project.backgroundDetail?.length ? (
+            <>
+              <h2>{copy.background}</h2>
+              <div className="detail-paragraphs">
+                {project.backgroundDetail.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </>
+          ) : null}
+
           <h2>{copy.problem}</h2>
           <p>{project.problem}</p>
 
