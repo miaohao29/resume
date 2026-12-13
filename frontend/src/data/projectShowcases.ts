@@ -7,12 +7,13 @@
  */
 import type { Locale, ProjectShowcase } from '../types/content'
 
-const base = '/showcase/intelligent-proofreading'
-const agentBase = '/showcase/agent-platform'
-const ifrs9 = '/showcase/ifrs9-system'
-const rv = '/showcase/residual-value-management'
-const fuzzy = '/showcase/fuzzy-matching'
-const risk = '/showcase/risk-strategy-mining'
+const showcaseBase = `${import.meta.env.BASE_URL}showcase`
+const base = `${showcaseBase}/intelligent-proofreading`
+const agentBase = `${showcaseBase}/agent-platform`
+const ifrs9 = `${showcaseBase}/ifrs9-system`
+const rv = `${showcaseBase}/residual-value-management`
+const fuzzy = `${showcaseBase}/fuzzy-matching`
+const risk = `${showcaseBase}/risk-strategy-mining`
 
 export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> = {
   'zh-CN': {
