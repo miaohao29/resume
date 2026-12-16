@@ -181,8 +181,10 @@ export function TechSphere({ tags, ariaLabel }: TechSphereProps) {
       const dy = event.clientY - drag.lastY
       drag.lastX = event.clientX
       drag.lastY = event.clientY
-      const dYaw = dx * DRAG_SENSITIVITY
-      const dPitch = dy * DRAG_SENSITIVITY
+      // 旋转矩阵中正面标签的位移与旋转角方向相反，因此拖拽增量取反，
+      // 让正面抓点跟随鼠标：向右拖向右转，向下拖向下转。
+      const dYaw = -dx * DRAG_SENSITIVITY
+      const dPitch = -dy * DRAG_SENSITIVITY
       state.yaw += dYaw
       state.tilt = clamp(state.tilt + dPitch, -MAX_TILT, MAX_TILT)
       state.velY = clamp(dYaw, -MAX_INERTIA, MAX_INERTIA)
