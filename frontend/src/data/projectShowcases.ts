@@ -10,6 +10,7 @@ import type { Locale, ProjectShowcase } from '../types/content'
 const showcaseBase = `${import.meta.env.BASE_URL}showcase`
 const base = `${showcaseBase}/intelligent-proofreading`
 const agentBase = `${showcaseBase}/agent-platform`
+const robotBase = `${showcaseBase}/robot-agent`
 const ifrs9 = `${showcaseBase}/ifrs9-system`
 const rv = `${showcaseBase}/residual-value-management`
 const fuzzy = `${showcaseBase}/fuzzy-matching`
@@ -260,6 +261,341 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
           ],
         },
       ],
+    },
+    'robot-agent': {
+      eyebrow: "EMBODIED AI / CONTROL CONSOLE",
+      heading: "Agent 控制台与任务闭环",
+      modulesHeading: "四个核心环节",
+      intro: "以下截图来自 RobotAgent 最新 Web 控制台的仿真后端运行存档（只读模式，未开放任务提交），因此三路画面是几何仿真渲染，不是真机相机实拍。控制台把自然语言任务、三路视觉、双臂遥测、任务步骤与操作日志放在同一工作区；完整工具与链路可按需展开。",
+      shots: [
+        {
+          id: "overview",
+          label: "任务总览",
+          src: `${robotBase}/overview.jpg`,
+          thumb: `${robotBase}/overview.thumb.jpg`,
+          caption: "控制台总览：顶部标识 sim 后端、只读权限、PostgreSQL 与 WebSocket 状态；任务指标下方是相机、遥测、手动控制、任务中心与日志区。"
+        },
+        {
+          id: "dispatch",
+          label: "自然语言下发",
+          src: `${robotBase}/dispatch.jpg`,
+          thumb: `${robotBase}/dispatch.thumb.jpg`,
+          caption: "任务发布区支持自然语言描述、示例指令与 Ctrl + Enter 快捷提交。存档中 allow_task=false，页面明确提示任务接口未开放，避免误操作。"
+        },
+        {
+          id: "vision",
+          label: "视觉与遥测",
+          src: `${robotBase}/vision.jpg`,
+          thumb: `${robotBase}/vision.thumb.jpg`,
+          caption: "head / left / right 三路仿真画面按需刷新；右侧显示双臂 TCP、夹爪开度、物体坐标与数据时效，并可展开 q14 关节角。只读模式下手动动作按钮全部禁用。"
+        },
+        {
+          id: "tasks",
+          label: "任务与日志",
+          src: `${robotBase}/tasks.jpg`,
+          thumb: `${robotBase}/tasks.thumb.jpg`,
+          caption: "任务中心支持状态筛选、搜索、分页、步骤详情与备注；操作日志按类型和级别筛选。任务、工具步骤及动作 / 系统 / 连接事件统一写入 PostgreSQL。"
+        }
+      ],
+      modules: [
+        {
+          name: "规划与安全门禁",
+          scope: "LLM Function Calling · 多轮反馈",
+          description: "大模型只把自然语言翻译为受约束的工具调用，不直接生成底层关节指令。参数先通过 JSON Schema 与工具预检查，再经过运行门禁；执行结果可回到规划器，支撑有限轮次的后续规划与成功配方复用。",
+          dimensions: [
+            {
+              label: "工具集",
+              text: "15 个注册工具，默认向模型暴露 11 个任务工具"
+            },
+            {
+              label: "执行控制",
+              text: "串行执行、失败即停、取消、人工审批与回待机"
+            },
+            {
+              label: "经验复用",
+              text: "成功工具序列写入配方记忆，相似任务可优先参考"
+            }
+          ]
+        },
+        {
+          name: "感知与内腔规划",
+          scope: "开集检测 · 深度几何 · 多视角",
+          description: "瓶盒合并词表一次推理，结合深度反投影测量瓶体与盒沿 / 盒底。放置目标从固定盒心偏置改为内腔自由空间：扣除盒内障碍与夹爪占用，在可行域内选择可达、远离盒壁的位置。",
+          dimensions: [
+            {
+              label: "空间表达",
+              text: "RIM / floor / cavity / EDT 最大内切圆与失败归因"
+            },
+            {
+              label: "稳定化",
+              text: "同视角多帧复核，失败时颈部三视角融合或腕部复测"
+            },
+            {
+              label: "实例跟踪",
+              text: "全局 IoU、中心位移与单实例续号，关联包含 / 遮挡关系"
+            }
+          ]
+        },
+        {
+          name: "技能与动态复核",
+          scope: "17 步状态机 · 四判据 · 分阶段监控",
+          description: "抓放流程拆为抓取 1–8 步与放置 9–17 步，顶抓 / 侧抓共用同一套技能接口。运动、抓取、转运和放置阶段周期读取位姿与夹爪反馈，偏差在子目标复核点处理，卡滞超时即失败。",
+          dimensions: [
+            {
+              label: "结果判据",
+              text: "夹持宽度、抬升漂移、回正残差、落点与终测倾角"
+            },
+            {
+              label: "异常处理",
+              text: "先纠偏，再重抓 / 重测落点；不可达或粘连明确拒绝"
+            },
+            {
+              label: "过程证据",
+              text: "run_id、action_id、阶段观测、监控事件与返回码落盘"
+            }
+          ]
+        },
+        {
+          name: "双后端控制台",
+          scope: "FastAPI · WebSocket · PostgreSQL",
+          description: "Web 层只依赖统一 Backend 协议，可切换 SimBackend 与 RealBackend，而前端、路由和任务编排保持一致。真机模式提供后台帧缓存、实测 TCP / 夹爪与感知快照；所有写操作在全局串行锁内执行。",
+          dimensions: [
+            {
+              label: "实时状态",
+              text: "三路画面、TCP、q14、夹爪、物体 age_ms 与帧陈旧标记"
+            },
+            {
+              label: "安全边界",
+              text: "默认本机监听、只读模式、任务开关、token 与软件停止"
+            },
+            {
+              label: "持久审计",
+              text: "web_tasks / web_task_steps / web_logs 与动作证据互补"
+            }
+          ]
+        }
+      ],
+      groups: [
+        {
+          name: "任务编排与证据",
+          summary: "自然语言 → 工具规划 → 门禁 → 串行执行 → 结果与证据",
+          features: [
+            {
+              name: "Function Calling",
+              description: "工具注册表动态生成模型描述，参数经 JSON Schema 子集校验和工具 pre_check。",
+              tags: [
+                "Schema",
+                "运行门禁"
+              ]
+            },
+            {
+              name: "多轮规划与配方",
+              description: "把工具执行反馈加入后续规划，限制最大轮数与连续失败；成功序列可作为相似任务参考。",
+              tags: [
+                "执行反馈",
+                "Recipe Memory"
+              ]
+            },
+            {
+              name: "审批与取消",
+              description: "非只读工具可逐项进行 HIL 审批；任务支持取消、协作式停止与失败后的恢复工具。",
+              tags: [
+                "HIL",
+                "Cancellation"
+              ]
+            },
+            {
+              name: "动作证据",
+              description: "每次调用记录参数、门禁、耗时、返回码、阶段观测和监控事件，按 run 与 action 保存。",
+              tags: [
+                "可追溯",
+                "JSON artifacts"
+              ]
+            }
+          ]
+        },
+        {
+          name: "感知与场景理解",
+          summary: "联合观测 → 几何测量 → 时序 / 跨视角稳定 → 实例与记忆",
+          features: [
+            {
+              name: "瓶盒联合观测",
+              description: "合并词表单次推理，盒与瓶复用同帧检测和深度；退化估计不再冒充有效目标。",
+              tags: [
+                "YOLO-World",
+                "Depth"
+              ]
+            },
+            {
+              name: "内腔自由空间",
+              description: "盒沿栅格经过闭运算、填洞与障碍扣减，EDT 求最大可行内切圆并输出太窄 / 开口异常等原因。",
+              tags: [
+                "EDT",
+                "Placement"
+              ]
+            },
+            {
+              name: "主动观察",
+              description: "多帧结果不稳定时触发颈部左 / 中 / 右视角并融合规划量；可选腕部近距离补测，结束后回到原位。",
+              tags: [
+                "Multi-view",
+                "Wrist retry"
+              ]
+            },
+            {
+              name: "轨迹与物体记忆",
+              description: "跨帧 track_id、inside / on_rim / above / outside 关系和遮挡报告；物体名称、尺寸、位置与抓取经验可复用。",
+              tags: [
+                "Track ID",
+                "Memory"
+              ]
+            }
+          ]
+        },
+        {
+          name: "抓放技能与真机通路",
+          summary: "抓取 → 回正 → 转运 → 放置 → 验收；仿真与真机同接口",
+          features: [
+            {
+              name: "17 步抓放",
+              description: "支持完整 pick_place，也可拆成 pick 与 place，通过 held 工作记忆传递目标、臂侧和状态。",
+              tags: [
+                "Pick / Place",
+                "Top / Side"
+              ]
+            },
+            {
+              name: "倾角测量与回正",
+              description: "腕部瓶盖平面拟合失败时退化为瓶身圆柱 PCA，分步纯旋转回正并复测。",
+              tags: [
+                "Tilt",
+                "Verification"
+              ]
+            },
+            {
+              name: "分阶段监控",
+              description: "按阶段和子目标检查位姿、漂移与卡滞，必要时纠偏、重抓或重新选择落点。",
+              tags: [
+                "Correction",
+                "Stall detect"
+              ]
+            },
+            {
+              name: "真机与仿真",
+              description: "arm_action → bridge → 纳博特 moveJ、Revo1 / DH116 手部驱动，以及不依赖硬件的几何仿真与 MuJoCo 导出。",
+              tags: [
+                "ROS 2",
+                "MoveJ",
+                "Sim"
+              ]
+            }
+          ]
+        },
+        {
+          name: "Web 控制台与数据",
+          summary: "Backend 协议 → REST / WebSocket → 实时状态 → PostgreSQL",
+          features: [
+            {
+              name: "双后端切换",
+              description: "SimBackend 与 RealBackend 实现同一协议；真实物体只来自感知结果，不使用仿真真值兜底。",
+              tags: [
+                "sim / real",
+                "Protocol"
+              ]
+            },
+            {
+              name: "实时遥测",
+              description: "显示双臂 TCP、q14、夹爪宽度、物体坐标与 age_ms；真机持物状态明确标为推断。",
+              tags: [
+                "Telemetry",
+                "Freshness"
+              ]
+            },
+            {
+              name: "任务中心",
+              description: "任务提交、状态筛选、关键字搜索、步骤时间线、备注与删除，WebSocket 推送任务开始、步骤和结束事件。",
+              tags: [
+                "Task steps",
+                "WebSocket"
+              ]
+            },
+            {
+              name: "日志与安全",
+              description: "动作、任务、系统和连接日志分级持久化，支持清理保留期；默认只读，对外监听需配置 token。",
+              tags: [
+                "PostgreSQL",
+                "Read-only",
+                "Audit"
+              ]
+            }
+          ]
+        }
+      ],
+      workflows: [
+        {
+          name: "自然语言抓放链路",
+          steps: [
+            {
+              title: "规划与校验",
+              description: "LLM 选择工具并生成参数，Schema、预检查与运行门禁拦截非法调用。"
+            },
+            {
+              title: "感知与选点",
+              description: "同帧测量瓶、盒与内腔自由空间，完成时效、可达性和空间可行性检查。"
+            },
+            {
+              title: "执行与复核",
+              description: "17 步状态机串行执行，分阶段读取位姿 / 夹爪并处理偏差、卡滞与重试。"
+            },
+            {
+              title: "验收与留证",
+              description: "检查夹持、抬升、回正和落点，保存工具结果、阶段证据与运行摘要。"
+            }
+          ]
+        },
+        {
+          name: "遮挡与不稳定观测处理",
+          steps: [
+            {
+              title: "发现不稳定",
+              description: "多帧几何极差、盒沿稀疏或内腔开口异常时标记原因，不静默采用不可靠结果。"
+            },
+            {
+              title: "主动补视角",
+              description: "预算允许时执行颈部三视角扫描并融合；配置开启时再进行腕部近距离复测。"
+            },
+            {
+              title: "重新规划落点",
+              description: "在融合后的自由域内按可达性和余量选点，腕部复测还会核对盒心是否为同一目标。"
+            },
+            {
+              title: "回位与验收",
+              description: "观察结束必须回原位；释放后检查落点位于自由区域，并结合 track_id 与包含关系复核。"
+            }
+          ]
+        },
+        {
+          name: "Web 任务与审计链路",
+          steps: [
+            {
+              title: "提交任务",
+              description: "在 allow_task 开放后提交自然语言指令，写操作由全局锁串行化并经过原有安全门禁。"
+            },
+            {
+              title: "实时跟踪",
+              description: "WebSocket 推送任务状态与工具步骤，页面同步刷新 TCP、夹爪、物体与相机状态。"
+            },
+            {
+              title: "查看详情",
+              description: "在任务详情中查看返回码、步骤消息、耗时与备注，失败任务可按状态快速筛选。"
+            },
+            {
+              title: "日志追溯",
+              description: "任务、步骤与操作日志持久化到 PostgreSQL，文件侧动作证据补充阶段观测与门禁细节。"
+            }
+          ]
+        }
+      ]
     },
     'agent-platform': {
       modulesHeading: '四个核心模块',
@@ -1701,6 +2037,341 @@ export const projectShowcases: Record<Locale, Record<string, ProjectShowcase>> =
           ],
         },
       ],
+    },
+    'robot-agent': {
+      eyebrow: "EMBODIED AI / CONTROL CONSOLE",
+      heading: "Agent Console & Task Loop",
+      modulesHeading: "Four core layers",
+      intro: "These screens come from the latest RobotAgent web console running with the simulation backend from a saved archive in read-only mode with task submission disabled. The three views are therefore geometric simulation renders, not real-camera footage. The workspace brings together natural-language tasks, three camera views, dual-arm telemetry, task steps, and operation logs; the full tool inventory and flows expand on demand.",
+      shots: [
+        {
+          id: "overview",
+          label: "Task overview",
+          src: `${robotBase}/overview.jpg`,
+          thumb: `${robotBase}/overview.thumb.jpg`,
+          caption: "Console overview: the top bar shows the sim backend, read-only permissions, PostgreSQL, and WebSocket status. Task metrics are followed by cameras, telemetry, manual controls, the task center, and logs."
+        },
+        {
+          id: "dispatch",
+          label: "Natural-language dispatch",
+          src: `${robotBase}/dispatch.jpg`,
+          thumb: `${robotBase}/dispatch.thumb.jpg`,
+          caption: "The task composer accepts natural language, example commands, and Ctrl + Enter. In this archive allow_task=false, and the interface explicitly says task submission is unavailable."
+        },
+        {
+          id: "vision",
+          label: "Vision and telemetry",
+          src: `${robotBase}/vision.jpg`,
+          thumb: `${robotBase}/vision.thumb.jpg`,
+          caption: "Head / left / right simulated views render on demand. The right column shows dual-arm TCP poses, gripper openings, object coordinates and freshness, with q14 joint angles in an expandable section. Manual actions are disabled in read-only mode."
+        },
+        {
+          id: "tasks",
+          label: "Tasks and logs",
+          src: `${robotBase}/tasks.jpg`,
+          thumb: `${robotBase}/tasks.thumb.jpg`,
+          caption: "The task center supports status filters, search, pagination, step details, and notes; operation logs filter by kind and level. Tasks, tool steps, and action/system/connection events are persisted in PostgreSQL."
+        }
+      ],
+      modules: [
+        {
+          name: "Planning and Safety Gates",
+          scope: "Function Calling · multi-turn feedback",
+          description: "The LLM only translates intent into constrained tool calls and never emits low-level joint commands. Arguments pass JSON Schema and tool pre-checks before runtime gates; execution results can return to the planner for a bounded number of follow-up turns and successful recipe reuse.",
+          dimensions: [
+            {
+              label: "Toolset",
+              text: "15 registered tools, with 11 task tools exposed by default"
+            },
+            {
+              label: "Execution",
+              text: "Sequential execution, fail-fast, cancellation, human approval, and standby return"
+            },
+            {
+              label: "Experience",
+              text: "Successful tool sequences are stored as recipes for similar tasks"
+            }
+          ]
+        },
+        {
+          name: "Perception and Interior Planning",
+          scope: "Open vocabulary · depth geometry · multi-view",
+          description: "A merged bottle/box vocabulary runs in one inference pass, while depth back-projection measures the bottle, rim, and floor. Placement moves beyond a fixed box-center offset: existing obstacles and gripper occupancy are removed from interior free space, and reachable goals with wall clearance are selected.",
+          dimensions: [
+            {
+              label: "Geometry",
+              text: "RIM / floor / cavity / EDT maximum inscribed circle with failure reasons"
+            },
+            {
+              label: "Stability",
+              text: "Same-view multi-frame checks, three-view neck fusion, or wrist re-measurement"
+            },
+            {
+              label: "Instances",
+              text: "Global IoU, center gates, and single-instance re-identification with containment and occlusion"
+            }
+          ]
+        },
+        {
+          name: "Skills and Staged Verification",
+          scope: "17 steps · four criteria · monitoring",
+          description: "Pick-and-place is split into pick steps 1–8 and place steps 9–17, with top and side grasps sharing the same skill interface. Motion, grasping, transfer, and placement stages periodically read pose and gripper feedback, handle deviations at substep checkpoints, and fail on stall timeout.",
+          dimensions: [
+            {
+              label: "Criteria",
+              text: "Grasp width, lift drift, tilt residual, drop point, and final tilt"
+            },
+            {
+              label: "Exceptions",
+              text: "Correct first, then re-grasp or re-plan; explicitly reject unreachable or unresolved contents"
+            },
+            {
+              label: "Evidence",
+              text: "run_id, action_id, stage observations, monitor events, and return codes persisted"
+            }
+          ]
+        },
+        {
+          name: "Dual-backend Console",
+          scope: "FastAPI · WebSocket · PostgreSQL",
+          description: "The web layer depends only on a unified Backend protocol, switching between SimBackend and RealBackend without changing the frontend, routes, or task pipeline. Real mode adds background frame caching, measured TCP/gripper state, and perception snapshots; all writes execute inside a global serial lock.",
+          dimensions: [
+            {
+              label: "Live state",
+              text: "Three streams, TCP, q14, grippers, object age_ms, and stale-frame markers"
+            },
+            {
+              label: "Safety",
+              text: "Loopback by default, read-only mode, task switch, token auth, and software stop"
+            },
+            {
+              label: "Audit",
+              text: "web_tasks / web_task_steps / web_logs complement file-based action evidence"
+            }
+          ]
+        }
+      ],
+      groups: [
+        {
+          name: "Orchestration and Evidence",
+          summary: "Instruction → plan → gates → sequential execution → result and evidence",
+          features: [
+            {
+              name: "Function Calling",
+              description: "The registry generates model tool descriptions; arguments pass JSON Schema validation and tool pre_check.",
+              tags: [
+                "Schema",
+                "Runtime gates"
+              ]
+            },
+            {
+              name: "Multi-turn and Recipes",
+              description: "Tool feedback informs later planning with turn limits and consecutive-failure stops; successful sequences become recipes.",
+              tags: [
+                "Feedback",
+                "Recipe memory"
+              ]
+            },
+            {
+              name: "Approval and Cancellation",
+              description: "Non-read-only tools support HIL approval, cooperative cancellation, and recovery after failure.",
+              tags: [
+                "HIL",
+                "Cancellation"
+              ]
+            },
+            {
+              name: "Action Evidence",
+              description: "Each call records arguments, gates, elapsed time, return code, stage observations, and monitor events by run and action.",
+              tags: [
+                "Traceability",
+                "JSON artifacts"
+              ]
+            }
+          ]
+        },
+        {
+          name: "Perception and Scene Understanding",
+          summary: "Joint observation → geometry → temporal / cross-view stability → instances and memory",
+          features: [
+            {
+              name: "Joint Detection",
+              description: "One merged-vocabulary inference lets bottle and box share the same frame and depth; degenerate estimates are rejected.",
+              tags: [
+                "YOLO-World",
+                "Depth"
+              ]
+            },
+            {
+              name: "Interior Free Space",
+              description: "Rim grids undergo closing, hole filling, and obstacle subtraction; EDT finds the largest feasible inscribed circle and diagnoses openings or narrow spaces.",
+              tags: [
+                "EDT",
+                "Placement"
+              ]
+            },
+            {
+              name: "Active Observation",
+              description: "Unstable multi-frame results trigger left/center/right neck views and fusion; optional wrist close-range measurement returns to the original pose.",
+              tags: [
+                "Multi-view",
+                "Wrist retry"
+              ]
+            },
+            {
+              name: "Tracks and Memory",
+              description: "Cross-frame track IDs, inside/on-rim/above/outside relations, and occlusion reports combine with named object geometry and grasp experience.",
+              tags: [
+                "Track ID",
+                "Memory"
+              ]
+            }
+          ]
+        },
+        {
+          name: "Skills and Robot Paths",
+          summary: "Grasp → correct tilt → transfer → place → verify; shared sim/real interfaces",
+          features: [
+            {
+              name: "17-step Pick-and-place",
+              description: "Runs full pick_place or separate pick and place, carrying target, arm, and state through held working memory.",
+              tags: [
+                "Pick / Place",
+                "Top / Side"
+              ]
+            },
+            {
+              name: "Tilt Correction",
+              description: "Fits the wrist-camera cap plane, falls back to bottle-axis cylinder PCA, corrects in bounded rotation steps, and remeasures.",
+              tags: [
+                "Tilt",
+                "Verification"
+              ]
+            },
+            {
+              name: "Staged Monitoring",
+              description: "Checks pose, drift, and stalls by stage and subgoal, then corrects, re-grasps, or reselects the placement point.",
+              tags: [
+                "Correction",
+                "Stall detect"
+              ]
+            },
+            {
+              name: "Real Robot and Sim",
+              description: "arm_action → bridge → Nabote moveJ, Revo1 / DH116 hand drivers, geometry-only simulation, and MuJoCo scene export.",
+              tags: [
+                "ROS 2",
+                "MoveJ",
+                "Sim"
+              ]
+            }
+          ]
+        },
+        {
+          name: "Console and Data",
+          summary: "Backend protocol → REST / WebSocket → live state → PostgreSQL",
+          features: [
+            {
+              name: "Backend Switching",
+              description: "SimBackend and RealBackend implement one protocol; real object lists come only from perception, never simulation ground truth.",
+              tags: [
+                "sim / real",
+                "Protocol"
+              ]
+            },
+            {
+              name: "Live Telemetry",
+              description: "Displays dual-arm TCP, q14, gripper width, object coordinates, and age_ms; real held state is explicitly inferred.",
+              tags: [
+                "Telemetry",
+                "Freshness"
+              ]
+            },
+            {
+              name: "Task Center",
+              description: "Submit tasks, filter by status, search, inspect step timelines, add notes, and receive start/step/finish events over WebSocket.",
+              tags: [
+                "Task steps",
+                "WebSocket"
+              ]
+            },
+            {
+              name: "Logs and Safety",
+              description: "Action, task, system, and connection logs are persisted by level with retention cleanup; read-only is default and tokens are required for external exposure.",
+              tags: [
+                "PostgreSQL",
+                "Read-only",
+                "Audit"
+              ]
+            }
+          ]
+        }
+      ],
+      workflows: [
+        {
+          name: "Natural-language Pick-and-place",
+          steps: [
+            {
+              title: "Plan and Validate",
+              description: "The LLM selects tools and generates arguments; schema, pre-checks, and runtime gates reject invalid calls."
+            },
+            {
+              title: "Perceive and Select",
+              description: "Measures bottle, box, and interior free space in one frame, then checks freshness, reachability, and spatial feasibility."
+            },
+            {
+              title: "Execute and Monitor",
+              description: "The 17-step state machine runs sequentially while staged pose/gripper checks handle deviations, stalls, and retries."
+            },
+            {
+              title: "Verify and Record",
+              description: "Checks grasp, lift, tilt, and placement, then saves tool results, stage evidence, and the run summary."
+            }
+          ]
+        },
+        {
+          name: "Occlusion and Unstable Observation",
+          steps: [
+            {
+              title: "Detect Instability",
+              description: "Large multi-frame geometry spread, sparse rims, or open cavities produce explicit reasons instead of silently accepting unreliable results."
+            },
+            {
+              title: "Acquire More Views",
+              description: "Within budget, fuse three neck views; when enabled, take a close wrist measurement and verify that it sees the same box."
+            },
+            {
+              title: "Re-plan the Goal",
+              description: "Select a new reachable point with wall clearance inside the fused free-space domain."
+            },
+            {
+              title: "Return and Verify",
+              description: "Observation poses must be restored; after release, verify the point lies in free space and review track and containment evidence."
+            }
+          ]
+        },
+        {
+          name: "Web Task and Audit Flow",
+          steps: [
+            {
+              title: "Submit a Task",
+              description: "Once allow_task is enabled, natural-language tasks enter the global serial lock and existing safety gates."
+            },
+            {
+              title: "Track in Real Time",
+              description: "WebSocket pushes task status and tool steps while TCP, gripper, object, and camera state refresh in the console."
+            },
+            {
+              title: "Inspect Details",
+              description: "View return codes, step messages, elapsed time, and notes; failed tasks can be isolated with status filters."
+            },
+            {
+              title: "Trace Logs",
+              description: "Tasks, steps, and operation logs persist in PostgreSQL, while file-based action evidence adds stage observations and gate details."
+            }
+          ]
+        }
+      ]
     },
     'agent-platform': {
       modulesHeading: 'Four core modules',
