@@ -5,6 +5,7 @@ import type { Locale } from '../../types/content'
 import { uiCopy } from '../../data/uiCopy'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
+import { scrollToSection } from '../../utils/scroll'
 
 const SECTION_IDS = ['profile', 'capabilities', 'experience', 'projects', 'education', 'contact'] as const
 
@@ -43,10 +44,7 @@ export function SiteHeader({ locale, onLocale }: { locale: Locale; onLocale: (l:
     event.preventDefault()
     setMenuOpen(false)
     if (onHome) {
-      document.getElementById(id)?.scrollIntoView({
-        behavior: reduced ? 'auto' : 'smooth',
-        block: 'start',
-      })
+      scrollToSection(id, reduced ? 'auto' : 'smooth')
       window.history.replaceState(null, '', `#${id}`)
       return
     }

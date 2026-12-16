@@ -36,6 +36,13 @@ export interface UiCopy {
     productionTag: string
     techStack: string
   }
+  techSphere: {
+    eyebrow: string
+    title: string
+    accent: string
+    hint: string
+    count: string
+  }
   experience: {
     label: string
     eyebrow: string
@@ -133,6 +140,13 @@ export const uiCopy: Record<Locale, UiCopy> = {
       pipelineTag: '数据管道',
       productionTag: '生产系统',
       techStack: '技术栈',
+    },
+    techSphere: {
+      eyebrow: '技术球体',
+      title: '算法与技术栈，',
+      accent: '在一颗球上持续运转。',
+      hint: '自动旋转 · 拖拽改变方向',
+      count: '标签',
     },
     experience: {
       label: '工作经历',
@@ -243,6 +257,13 @@ export const uiCopy: Record<Locale, UiCopy> = {
       pipelineTag: 'DATA PIPELINE',
       productionTag: 'PRODUCTION SYSTEM',
       techStack: 'Tech stack',
+    },
+    techSphere: {
+      eyebrow: 'Tech Sphere',
+      title: 'Algorithms & tools, ',
+      accent: 'orbiting on one sphere.',
+      hint: 'Auto-rotating · drag to explore',
+      count: 'TAGS',
     },
     experience: {
       label: 'Experience',

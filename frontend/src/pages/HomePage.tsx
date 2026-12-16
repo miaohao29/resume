@@ -5,6 +5,8 @@ import { ExperienceTimeline } from '../components/experience/ExperienceTimeline'
 import { ProjectLab } from '../components/project/ProjectLab'
 import { EducationSection } from '../components/education/EducationSection'
 import { ContactSection } from '../components/contact/ContactSection'
+import { TechSphere, collectSphereTags } from '../components/visual/TechSphere'
+import { uiCopy } from '../data/uiCopy'
 
 export function HomePage({
   profile,
@@ -15,9 +17,17 @@ export function HomePage({
   projects: Project[]
   locale: Locale
 }) {
+  const sphereTags = collectSphereTags(profile)
+
   return (
     <main id="main">
-      <HeroSection profile={profile} locale={locale} />
+      <HeroSection
+        profile={profile}
+        locale={locale}
+        visual={
+          <TechSphere tags={sphereTags} ariaLabel={uiCopy[locale].techSphere.eyebrow} />
+        }
+      />
       <CapabilityMatrix profile={profile} locale={locale} />
       <ExperienceTimeline profile={profile} locale={locale} />
       <ProjectLab projects={projects} locale={locale} />

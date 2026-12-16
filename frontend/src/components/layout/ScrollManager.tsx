@@ -4,6 +4,7 @@
  */
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { scrollToSection } from '../../utils/scroll'
 
 /** 路由切换时回到顶部；带 hash 时滚动到对应区块 */
 export function ScrollManager() {
@@ -13,7 +14,7 @@ export function ScrollManager() {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1))
       const frame = requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ block: 'start' })
+        scrollToSection(id, 'auto')
       })
       return () => cancelAnimationFrame(frame)
     }

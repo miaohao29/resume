@@ -1,13 +1,23 @@
 import type { CSSProperties } from 'react'
 import type { Capability, Locale, Profile } from '../../types/content'
 import { uiCopy } from '../../data/uiCopy'
+import { TechSphere, collectSphereTags } from '../visual/TechSphere'
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
 /** 核心能力在矩阵中的位置：算法与建模 */
 const CORE_INDEX = 3
 
-export function CapabilityMatrix({ profile, locale }: { profile: Profile; locale: Locale }) {
+export function CapabilityMatrix({
+  profile,
+  locale,
+  coreSphere = false,
+}: {
+  profile: Profile
+  locale: Locale
+  /** 核心卡片的明细替换为技术球体（预览/启用） */
+  coreSphere?: boolean
+}) {
   const copy = uiCopy[locale].capabilities
   const coreIndex = Math.min(CORE_INDEX, profile.capabilities.length - 1)
   const core = profile.capabilities[coreIndex]
@@ -54,7 +64,7 @@ export function CapabilityMatrix({ profile, locale }: { profile: Profile; locale
       <div className="capability-grid">
         {leading.map((entry, position) => renderCard(entry, position))}
         <article
-          className="capability-core"
+          className={`capability-core${coreSphere ? ' capability-core-sphere' : ''}`}
           data-reveal
           style={{ '--i': leading.length } as CSSProperties}
         >
@@ -65,7 +75,11 @@ export function CapabilityMatrix({ profile, locale }: { profile: Profile; locale
             <h3>{core.name}</h3>
           </div>
           <div className="core-side">
-            {core.groups ? (
+            {coreSphere ? (
+              <div className="core-sphere">
+                <TechSphere tags={collectSphereTags(profile)} ariaLabel={core.name} />
+              </div>
+            ) : core.groups ? (
               <div className="core-groups">
                 {core.groups.map((group) => (
                   <div className="core-group" key={group.label}>

@@ -8,10 +8,10 @@ export const fallbackProfiles: Record<Locale, Profile> = { 'zh-CN': {
     {"name": "数据存储与查询", "technologies": ["MySQL", "PostgreSQL", "TiDB", "Hive", "Spark SQL", "Redis", "Elasticsearch"]},
     {"name": "数据可视化与报表", "technologies": ["Tableau", "Superset", "FineBI", "PPT", "Excel", "SQL", "Matplotlib", "ECharts"]},
     {"name": "算法与建模", "groups": [
-      {"label": "机器学习", "items": ["scikit-learn", "LR", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
-      {"label": "深度学习", "items": ["PyTorch", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT"]},
-      {"label": "具身智能", "items": ["VLA", "OpenVLA", "π0.5", "强化学习"]},
-      {"label": "大模型应用", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
+      {"label": "机器学习", "items": ["scikit-learn", "Linear Regression", "Logistic Regression", "K-Means", "DBSCAN", "PCA", "HMM", "CRF", "MCMC", "Bootstrap Aggregating", "Stacking", "Blending", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
+      {"label": "深度学习", "items": ["PyTorch", "MLP", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT", "VGG", "GAN", "Diffusion Model", "Seq2Seq"]},
+      {"label": "具身智能", "items": ["VLA", "OpenVLA", "π0.5", "强化学习", "Q-Learning", "Actor-Critic", "DDPG", "Imitation Learning", "World Models", "VLN", "VLX", "Multi-Agent"]},
+      {"label": "大模型应用", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "GraphRAG", "Ontology", "LLM-Wiki", "Harness Agent"]}
     ]},
     {"name": "模型部署与服务", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},
     {"name": "系统开发与运维", "technologies": ["Python", "C", "Java", "MATLAB", "Vue 3", "React", "Flask", "FastAPI", "Linux", "Git", "Grafana"]}
@@ -83,10 +83,10 @@ export const fallbackProfiles: Record<Locale, Profile> = { 'zh-CN': {
     {"name": "Data Storage & Querying", "technologies": ["MySQL", "PostgreSQL", "TiDB", "Hive", "Spark SQL", "Redis", "Elasticsearch"]},
     {"name": "Data Visualization & Reporting", "technologies": ["Tableau", "Superset", "FineBI", "PPT", "Excel", "SQL", "Matplotlib", "ECharts"]},
     {"name": "Algorithms & Modeling", "groups": [
-      {"label": "Machine Learning", "items": ["scikit-learn", "LR", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
-      {"label": "Deep Learning", "items": ["PyTorch", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT"]},
-      {"label": "Embodied AI", "items": ["VLA", "OpenVLA", "π0.5", "Reinforcement Learning"]},
-      {"label": "LLM Applications", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
+      {"label": "Machine Learning", "items": ["scikit-learn", "Linear Regression", "Logistic Regression", "K-Means", "DBSCAN", "PCA", "HMM", "CRF", "MCMC", "Bootstrap Aggregating", "Stacking", "Blending", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
+      {"label": "Deep Learning", "items": ["PyTorch", "MLP", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT", "VGG", "GAN", "Diffusion Model", "Seq2Seq"]},
+      {"label": "Embodied AI", "items": ["VLA", "OpenVLA", "π0.5", "Reinforcement Learning", "Q-Learning", "Actor-Critic", "DDPG", "Imitation Learning", "World Models", "VLN", "VLX", "Multi-Agent"]},
+      {"label": "LLM Applications", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "GraphRAG", "Ontology", "LLM-Wiki", "Harness Agent"]}
     ]},
     {"name": "Model Deployment & Serving", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},
     {"name": "System Development & Ops", "technologies": ["Python", "C", "Java", "MATLAB", "Vue 3", "React", "Flask", "FastAPI", "Linux", "Git", "Grafana"]}
