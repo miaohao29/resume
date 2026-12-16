@@ -82,8 +82,6 @@ export interface UiCopy {
     stack: string
     architecture: string
     responsibilities: string
-    evidence: string
-    openRepo: string
     loading: string
     notFound: string
     returnHome: string
@@ -192,8 +190,6 @@ export const uiCopy: Record<Locale, UiCopy> = {
       stack: '技术栈',
       architecture: '技术架构',
       responsibilities: '核心职责',
-      evidence: '源码证据',
-      openRepo: '打开 GITEE 仓库',
       loading: '正在载入项目',
       notFound: '未找到该项目',
       returnHome: '返回首页',
@@ -313,8 +309,6 @@ export const uiCopy: Record<Locale, UiCopy> = {
       stack: 'TECH STACK',
       architecture: 'TECH ARCHITECTURE',
       responsibilities: 'CORE RESPONSIBILITIES',
-      evidence: 'SOURCE EVIDENCE',
-      openRepo: 'OPEN GITEE REPOSITORY',
       loading: 'Loading case study',
       notFound: 'Project not found',
       returnHome: 'Return home',

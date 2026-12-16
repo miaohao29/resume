@@ -96,14 +96,6 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           </div>
         </aside>
       </div>
-
-      <details className="source-evidence">
-        <summary>{copy.evidence}</summary>
-        <p>{project.source_evidence.note}</p>
-        <a href={project.source_evidence.repository} target="_blank" rel="noreferrer">
-          {copy.openRepo} ↗
-        </a>
-      </details>
     </main>
   )
 }

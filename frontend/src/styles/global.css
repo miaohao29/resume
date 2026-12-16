@@ -1487,48 +1487,6 @@ section[id] {
 .detail-block .detail-list li {
   font-size: 13.5px;
 }
-.source-evidence {
-  margin-bottom: 90px;
-  padding: 22px 24px;
-  border: 1px solid var(--line);
-  background: rgba(12, 20, 29, 0.4);
-}
-.source-evidence summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--accent);
-  font: 500 10px var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-  list-style: none;
-}
-.source-evidence summary::-webkit-details-marker {
-  display: none;
-}
-.source-evidence summary::after {
-  content: '+';
-  color: var(--muted);
-  font-size: 14px;
-}
-.source-evidence[open] summary::after {
-  content: '−';
-}
-.source-evidence p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-.source-evidence a {
-  display: inline-block;
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--accent-line);
-  color: var(--accent);
-  font: 500 10px var(--font-mono);
-  letter-spacing: 0.12em;
-}
-
 /* ---------- 项目详情 · 系统界面展示 ---------- */
 .showcase {
   padding: 72px 0;
@@ -2384,9 +2342,6 @@ section[id] {
   }
   .detail-main h2:not(:first-child) {
     margin-top: 40px;
-  }
-  .source-evidence {
-    margin-bottom: 64px;
   }
   .showcase {
     padding: 52px 0;
