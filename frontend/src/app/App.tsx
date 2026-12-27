@@ -11,6 +11,7 @@ import { HomePage } from '../pages/HomePage'
 import { ProjectDetailPage } from '../pages/ProjectDetailPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SphereDemoPage } from '../pages/SphereDemoPage'
+import { CapabilityDemoPage } from '../pages/CapabilityDemoPage'
 
 function AppContent() {
   const { locale, setLocale } = useLocale()
@@ -48,6 +49,10 @@ function AppContent() {
         <Route
           path="/demo/sphere"
           element={<SphereDemoPage profile={profile} locale={locale} />}
+        />
+        <Route
+          path="/demo/capability"
+          element={<CapabilityDemoPage profile={profile} locale={locale} />}
         />
         <Route path="*" element={<NotFoundPage locale={locale} />} />
       </Routes>

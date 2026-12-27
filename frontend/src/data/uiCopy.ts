@@ -43,6 +43,11 @@ export interface UiCopy {
     hint: string
     count: string
   }
+  fullstack: {
+    eyebrow: string
+    title: string
+    accent: string
+  }
   experience: {
     label: string
     eyebrow: string
@@ -145,6 +150,11 @@ export const uiCopy: Record<Locale, UiCopy> = {
       accent: '在一颗球上持续运转。',
       hint: '自动旋转 · 拖拽改变方向',
       count: '标签',
+    },
+    fullstack: {
+      eyebrow: '具身智能全栈',
+      title: '从感知到操作，',
+      accent: '一条可落地的具身智能闭环。',
     },
     experience: {
       label: '工作经历',
@@ -260,6 +270,11 @@ export const uiCopy: Record<Locale, UiCopy> = {
       accent: 'orbiting on one sphere.',
       hint: 'Auto-rotating · drag to explore',
       count: 'TAGS',
+    },
+    fullstack: {
+      eyebrow: 'Embodied AI Full-Stack',
+      title: 'From perception to manipulation, ',
+      accent: 'one deployable embodied AI loop.',
     },
     experience: {
       label: 'Experience',

@@ -1,11 +1,13 @@
 import type { Locale, Profile, Project } from '../types/content'
 import { HeroSection } from '../components/hero/HeroSection'
 import { CapabilityMatrix } from '../components/capability/CapabilityMatrix'
+import { FullStackSection } from '../components/capability/FullStackSection'
 import { ExperienceTimeline } from '../components/experience/ExperienceTimeline'
 import { ProjectLab } from '../components/project/ProjectLab'
 import { EducationSection } from '../components/education/EducationSection'
 import { ContactSection } from '../components/contact/ContactSection'
 import { TechSphere, collectSphereTags } from '../components/visual/TechSphere'
+import { withEnhancedCoreGroups } from '../data/embodiedSkills'
 import { uiCopy } from '../data/uiCopy'
 
 export function HomePage({
@@ -17,18 +19,20 @@ export function HomePage({
   projects: Project[]
   locale: Locale
 }) {
-  const sphereTags = collectSphereTags(profile)
+  const enhancedProfile = withEnhancedCoreGroups(profile, locale)
+  const sphereTags = collectSphereTags(enhancedProfile)
 
   return (
     <main id="main">
       <HeroSection
-        profile={profile}
+        profile={enhancedProfile}
         locale={locale}
         visual={
           <TechSphere tags={sphereTags} ariaLabel={uiCopy[locale].techSphere.eyebrow} />
         }
       />
-      <CapabilityMatrix profile={profile} locale={locale} />
+      <CapabilityMatrix profile={enhancedProfile} locale={locale} />
+      <FullStackSection locale={locale} />
       <ExperienceTimeline profile={profile} locale={locale} />
       <ProjectLab projects={projects} locale={locale} />
       <EducationSection profile={profile} locale={locale} />

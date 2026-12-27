@@ -9,7 +9,9 @@
     {"name": "Algorithms & Modeling", "groups": [
       {"label": "Machine Learning", "items": ["scikit-learn", "LR", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
       {"label": "Deep Learning", "items": ["PyTorch", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT"]},
-      {"label": "Embodied AI", "items": ["VLA", "OpenVLA", "π0.5", "Reinforcement Learning"]},
+      {"label": "Perception", "items": ["Sensor Fusion", "Kalman / EKF", "Particle Filter", "RGB-D Point Cloud", "FPFH / ICP", "ORB-SLAM3", "Cartographer", "SLAM Toolbox", "Occupancy Grid", "Costmap", "A* / RRT*", "DWA / TEB", "Nav2", "AMCL"]},
+      {"label": "Embodied RL/IL", "items": ["VLA", "OpenVLA", "π0.5", "VLN", "VLX", "World Models", "Multi-Agent", "Q-Learning", "DQN", "PPO", "SAC", "TD3", "Actor-Critic", "GAE", "BC", "ACT", "Diffusion Policy", "DAgger", "IRL"]},
+      {"label": "Sim & Manipulation", "items": ["Isaac Sim", "Isaac Lab", "MuJoCo", "Gazebo", "USD / Domain Randomization", "System Identification", "Real2Sim", "Sim-to-Real", "LeRobot", "Demonstration Data", "FK / IK", "C-Space Planning", "Trajectory Optimization", "Dexterous Hand"]},
       {"label": "LLM Applications", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
     ]},
     {"name": "Model Deployment & Serving", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},

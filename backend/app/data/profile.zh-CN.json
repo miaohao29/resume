@@ -9,7 +9,9 @@
     {"name": "算法与建模", "groups": [
       {"label": "机器学习", "items": ["scikit-learn", "LR", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
       {"label": "深度学习", "items": ["PyTorch", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT"]},
-      {"label": "具身智能", "items": ["VLA", "OpenVLA", "π0.5", "强化学习"]},
+      {"label": "具身感知", "items": ["多传感器融合", "卡尔曼滤波 / EKF", "粒子滤波", "RGB-D 点云", "FPFH / ICP", "ORB-SLAM3", "Cartographer", "SLAM Toolbox", "占用栅格", "Costmap", "A* / RRT*", "DWA / TEB", "Nav2", "AMCL"]},
+      {"label": "具身决策", "items": ["VLA", "OpenVLA", "π0.5", "VLN", "VLX", "World Models", "Multi-Agent", "Q-Learning", "DQN", "PPO", "SAC", "TD3", "Actor-Critic", "GAE", "BC", "ACT", "Diffusion Policy", "DAgger", "IRL"]},
+      {"label": "仿真操作", "items": ["Isaac Sim", "Isaac Lab", "MuJoCo", "Gazebo", "USD / 域随机化", "系统辨识", "Real2Sim", "Sim-to-Real", "LeRobot", "示教数据", "FK / IK", "构型空间规划", "轨迹优化", "灵巧手"]},
       {"label": "大模型应用", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "Harness Agent"]}
     ]},
     {"name": "模型部署与服务", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},

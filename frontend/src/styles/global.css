@@ -878,6 +878,13 @@ section[id] {
   background-color: var(--bg-soft);
   box-shadow: 0 24px 44px -24px rgba(0, 0, 0, 0.95);
 }
+/* 方案 B：新增独立能力卡后，核心卡片收窄为两列以铺满第二行 */
+.capability-core-span-2 {
+  grid-column: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
 .core-head {
   display: flex;
   flex-direction: column;
@@ -2436,6 +2443,79 @@ section[id] {
   }
 }
 
+/* ---------- 具身智能全栈 ---------- */
+.section-shell.fullstack-section {
+  padding-top: 0;
+}
+.fullstack-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.fullstack-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(143, 255, 227, 0.04), transparent 65%);
+  transition: background 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out),
+    border-color 0.3s ease;
+}
+.fullstack-stage:hover {
+  z-index: 2;
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+  background-color: var(--bg-soft);
+  box-shadow: 0 24px 44px -24px rgba(0, 0, 0, 0.95);
+}
+/* 同行阶段的流程箭头 */
+.fullstack-stage:not(:nth-child(3n))::before {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -13px;
+  transform: translateY(-50%);
+  color: var(--accent-line);
+  font: 500 12px var(--font-mono);
+  pointer-events: none;
+}
+.fullstack-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.fullstack-head small {
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.fullstack-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.fullstack-question {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.fullstack-stage .capability-tech {
+  margin: 14px 0 0;
+}
+.fullstack-stage:hover .capability-tech li {
+  color: var(--accent);
+}
+.capability-demo-page {
+  padding-bottom: 72px;
+}
+
 /* ---------- 技术球体演示 ---------- */
 .sphere-demo-toolbar {
   width: var(--shell);
@@ -2668,6 +2748,15 @@ section[id] {
   }
 }
 
+@media (max-width: 900px) {
+  .fullstack-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fullstack-stage:not(:nth-child(3n))::before {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .sphere-demo-toolbar {
     padding-top: 28px;
@@ -2675,5 +2764,8 @@ section[id] {
   .sphere-demo-tab {
     padding: 8px 13px;
     font-size: 10px;
+  }
+  .fullstack-flow {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
