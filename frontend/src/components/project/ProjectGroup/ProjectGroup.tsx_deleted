@@ -1,0 +1,72 @@
+/**
+ * 公司项目分组：分组头复刻工作经历 timeline 排版，默认展示前 4 张卡片并可展开其余项目
+ * @author 苗灏
+ * @email hao.miao@cumt.edu.cn
+ */
+import { useState, type CSSProperties } from 'react'
+import type { Locale, Project } from '../../../types/content'
+import type { CompanyMeta } from '../../../data/companies'
+import { uiCopy } from '../../../data/uiCopy'
+import { ProjectCard } from '../ProjectCard'
+import { ExpandToggle } from '../ExpandToggle/ExpandToggle'
+
+const VISIBLE_LIMIT = 4
+
+export function ProjectGroup({
+  company,
+  projects,
+  index,
+  locale,
+}: {
+  company: CompanyMeta
+  projects: Project[]
+  index: number
+  locale: Locale
+}) {
+  const copy = uiCopy[locale].projects
+  const [expanded, setExpanded] = useState(false)
+  const remaining = Math.max(projects.length - VISIBLE_LIMIT, 0)
+  const visible = expanded ? projects : projects.slice(0, VISIBLE_LIMIT)
+  const headingId = `company-group-${company.id}`
+  const metaNote = company.role ? company.role[locale] : company.note?.[locale]
+
+  return (
+    <section
+      className="company-group"
+      aria-labelledby={headingId}
+      data-reveal
+      style={{ '--i': index } as CSSProperties}
+    >
+      <header className="company-group-head">
+        <span className="company-group-index">{String(index + 1).padStart(2, '0')}</span>
+        {company.period ? <p className="company-group-period">{company.period[locale]}</p> : null}
+        <div className="company-group-body">
+          <div className="company-group-title">
+            <h3 id={headingId}>{company.name[locale]}</h3>
+            <span className="company-group-count">
+              {String(projects.length).padStart(2, '0')} {copy.groupCountUnit}
+            </span>
+          </div>
+          {metaNote ? <p className="company-group-role">{metaNote}</p> : null}
+        </div>
+      </header>
+
+      <div className="project-grid">
+        {visible.map((project, cardIndex) => (
+          <ProjectCard key={project.id} project={project} index={cardIndex} locale={locale} />
+        ))}
+      </div>
+
+      {remaining > 0 ? (
+        <div className="project-expand-row">
+          <ExpandToggle
+            expanded={expanded}
+            remaining={remaining}
+            locale={locale}
+            onToggle={() => setExpanded((value) => !value)}
+          />
+        </div>
+      ) : null}
+    </section>
+  )
+}

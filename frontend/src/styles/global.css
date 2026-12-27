@@ -2769,3 +2769,93 @@ section[id] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- 项目经历：按公司 / 单位筛选 ---------- */
+.company-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.company-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 10px var(--font-mono);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.company-filter button b {
+  font-weight: 400;
+  color: rgba(132, 147, 160, 0.7);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
+}
+.company-filter button:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.company-filter button.is-active {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.company-filter button.is-active b {
+  color: var(--accent);
+}
+.company-filter button:focus-visible {
+  outline: 1px solid var(--accent-line);
+  outline-offset: 3px;
+}
+
+.project-expand-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+.project-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  color: rgba(132, 147, 160, 0.85);
+  font: 400 9px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.project-expand i {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.35s var(--ease-out);
+}
+.project-expand:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.project-expand:focus-visible {
+  outline: 1px solid var(--accent-line);
+  outline-offset: 4px;
+}
+.project-expand.is-expanded {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+.project-expand.is-expanded i {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 760px) {
+  .company-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+}

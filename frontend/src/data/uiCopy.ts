@@ -62,6 +62,10 @@ export interface UiCopy {
     title: string
     accent: string
     explore: string
+    all: string
+    expandRemaining: string
+    collapse: string
+    filterLabel: string
   }
   education: { label: string; eyebrow: string; title: string; accent: string }
   contact: {
@@ -170,6 +174,10 @@ export const uiCopy: Record<Locale, UiCopy> = {
       title: '把复杂问题，',
       accent: '拆解为流程化、标准化、工程化的项目。',
       explore: '查看案例',
+      all: '全部',
+      expandRemaining: '展开其余 {count} 个项目',
+      collapse: '收起',
+      filterLabel: '按公司或单位筛选项目',
     },
     education: {
       label: '教育背景',
@@ -290,6 +298,10 @@ export const uiCopy: Record<Locale, UiCopy> = {
       title: 'Turning complexity ',
       accent: 'into processable, standardized, engineered projects.',
       explore: 'Explore case',
+      all: 'All',
+      expandRemaining: 'Show {count} more projects',
+      collapse: 'Collapse',
+      filterLabel: 'Filter projects by company or institution',
     },
     education: {
       label: 'Education',
