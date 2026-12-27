@@ -3,7 +3,7 @@
  * @author 苗灏
  * @email hao.miao@cumt.edu.cn
  */
-import type { Capability, CapabilityGroup, Locale, Profile } from '../types/content'
+import type { Capability, CapabilityGroup, FullStackStage, Locale, Profile } from '../types/content'
 
 /** 核心「算法与建模」卡片在能力列表中的下标 */
 export const CORE_CAPABILITY_INDEX = 3
@@ -208,13 +208,6 @@ export const embodiedStandaloneCard: Record<Locale, Capability> = {
       'Kinematics & Manipulation',
     ],
   },
-}
-
-export interface FullStackStage {
-  index: string
-  title: string
-  question: string
-  items: string[]
 }
 
 /** 首页「具身智能全栈」区块：从感知到操作的六段能力链路 */

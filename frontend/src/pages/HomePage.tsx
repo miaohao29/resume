@@ -7,7 +7,8 @@ import { ProjectLab } from '../components/project/ProjectLab'
 import { EducationSection } from '../components/education/EducationSection'
 import { ContactSection } from '../components/contact/ContactSection'
 import { TechSphere, collectSphereTags } from '../components/visual/TechSphere'
-import { withEnhancedCoreGroups } from '../data/embodiedSkills'
+import { fullStackStages, withEnhancedCoreGroups } from '../data/embodiedSkills'
+import { riskFullStackStages } from '../data/riskSkills'
 import { uiCopy } from '../data/uiCopy'
 
 export function HomePage({
@@ -32,7 +33,18 @@ export function HomePage({
         }
       />
       <CapabilityMatrix profile={enhancedProfile} locale={locale} />
-      <FullStackSection locale={locale} />
+      <FullStackSection
+        id="embodied-stack"
+        copy={uiCopy[locale].fullstack}
+        stages={fullStackStages[locale]}
+        locale={locale}
+      />
+      <FullStackSection
+        id="risk-stack"
+        copy={uiCopy[locale].riskFullstack}
+        stages={riskFullStackStages[locale]}
+        locale={locale}
+      />
       <ExperienceTimeline profile={profile} locale={locale} />
       <ProjectLab projects={projects} locale={locale} />
       <EducationSection profile={profile} locale={locale} />

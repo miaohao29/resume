@@ -1,22 +1,30 @@
 /**
- * 具身智能全栈区块：以六段能力链路展示从感知到操作的完整闭环
+ * 全栈能力区块：以分阶段能力链路展示从输入到交付的完整闭环
  * @author 苗灏
  * @email hao.miao@cumt.edu.cn
  */
 import type { CSSProperties } from 'react'
-import type { Locale } from '../../types/content'
+import type { FullStackStage, Locale } from '../../types/content'
 import { uiCopy } from '../../data/uiCopy'
-import { fullStackStages } from '../../data/embodiedSkills'
 
-export function FullStackSection({ locale }: { locale: Locale }) {
-  const copy = uiCopy[locale].fullstack
-  const stages = fullStackStages[locale]
+export function FullStackSection({
+  id,
+  copy,
+  stages,
+  locale,
+}: {
+  id: string
+  copy: { eyebrow: string; title: string; accent: string }
+  stages: FullStackStage[]
+  locale: Locale
+}) {
+  const titleId = `${id}-title`
 
   return (
-    <section id="embodied-stack" className="section-shell fullstack-section" aria-labelledby="fullstack-title">
+    <section id={id} className="section-shell fullstack-section" aria-labelledby={titleId}>
       <div className="section-heading" data-reveal>
         <div>
-          <p className="eyebrow" id="fullstack-title">
+          <p className="eyebrow" id={titleId}>
             {copy.eyebrow}
           </p>
           <p className="section-subtitle">

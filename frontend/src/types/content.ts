@@ -1,4 +1,5 @@
 export type Locale = 'zh-CN' | 'en-US'
+export interface FullStackStage { index: string; title: string; question: string; items: string[] }
 export interface CapabilityGroup { label: string; items: string[] }
 export interface Capability { name: string; technologies?: string[]; groups?: CapabilityGroup[] }
 export interface Profile { name: Record<Locale,string>; title: string; summary: string; capabilities: Capability[]; experience: {period:string;company:string;role:string;description:string;details:string[]}[]; education:{period:string;school:string;degree:string;major:string}[]; contact:{email:string;repository:string} }

@@ -11,6 +11,7 @@ export const fallbackProfiles: Record<Locale, Profile> = { 'zh-CN': {
       {"label": "机器学习", "items": ["scikit-learn", "Linear Regression", "Logistic Regression", "K-Means", "DBSCAN", "PCA", "HMM", "CRF", "MCMC", "Bootstrap Aggregating", "Stacking", "Blending", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
       {"label": "深度学习", "items": ["PyTorch", "MLP", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT", "VGG", "GAN", "Diffusion Model", "Seq2Seq"]},
       {"label": "具身智能", "items": ["VLA", "OpenVLA", "π0.5", "强化学习", "Q-Learning", "Actor-Critic", "DDPG", "Imitation Learning", "World Models", "VLN", "VLX", "Multi-Agent"]},
+      {"label": "信贷风控", "items": ["贷前 / 贷中 / 贷后策略", "规则挖掘", "交叉表 / CART", "A 类 / D 类调优", "拒绝回捞", "客群下探", "定额与定价", "白名单 / 黑名单", "贷中支用 / 预警 / 调额", "二代征信", "三方数据 / 多头", "评分卡", "分箱 / WOE / IV", "拒绝推断", "模型校准", "XGBoost / LightGBM", "Optuna / SHAP", "KS / AUC / Lift / PSI / CSI", "Vintage / 迁徙率", "APR / IRR", "年化损失与盈利测算"]},
       {"label": "大模型应用", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "GraphRAG", "Ontology", "LLM-Wiki", "Harness Agent"]}
     ]},
     {"name": "模型部署与服务", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},
@@ -86,6 +87,7 @@ export const fallbackProfiles: Record<Locale, Profile> = { 'zh-CN': {
       {"label": "Machine Learning", "items": ["scikit-learn", "Linear Regression", "Logistic Regression", "K-Means", "DBSCAN", "PCA", "HMM", "CRF", "MCMC", "Bootstrap Aggregating", "Stacking", "Blending", "SVC", "RF", "DT", "XGBoost", "LightGBM", "CatBoost"]},
       {"label": "Deep Learning", "items": ["PyTorch", "MLP", "CNN", "RNN", "LSTM", "GRU", "Transformer", "BERT", "VGG", "GAN", "Diffusion Model", "Seq2Seq"]},
       {"label": "Embodied AI", "items": ["VLA", "OpenVLA", "π0.5", "Reinforcement Learning", "Q-Learning", "Actor-Critic", "DDPG", "Imitation Learning", "World Models", "VLN", "VLX", "Multi-Agent"]},
+      {"label": "Credit Risk", "items": ["Pre / In / Post-loan Strategy", "Rule Mining", "Cross-table / CART", "A / D Tuning", "Reject Recovery", "Segment Downgrade", "Limit & Pricing", "Whitelist / Blacklist", "Drawdown / Warning / Limit Adjustment", "PBOC Credit Report", "Third-party / Multi-lending", "Scorecard", "Binning / WOE / IV", "Reject Inference", "Model Calibration", "XGBoost / LightGBM", "Optuna / SHAP", "KS / AUC / Lift / PSI / CSI", "Vintage / Migration", "APR / IRR", "Annual Loss & Profitability"]},
       {"label": "LLM Applications", "items": ["LangChain", "LangGraph", "DeepAgents", "RAG", "GraphRAG", "Ontology", "LLM-Wiki", "Harness Agent"]}
     ]},
     {"name": "Model Deployment & Serving", "technologies": ["FastAPI", "Flask", "Docker", "Kubernetes", "ONNX", "Nginx"]},

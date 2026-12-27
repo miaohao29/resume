@@ -48,6 +48,11 @@ export interface UiCopy {
     title: string
     accent: string
   }
+  riskFullstack: {
+    eyebrow: string
+    title: string
+    accent: string
+  }
   experience: {
     label: string
     eyebrow: string
@@ -159,6 +164,11 @@ export const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: '具身智能全栈',
       title: '从感知到操作，',
       accent: '一条可落地的具身智能闭环。',
+    },
+    riskFullstack: {
+      eyebrow: '信贷风控全栈',
+      title: '从业务到损益，',
+      accent: '一条可落地的信贷风控闭环。',
     },
     experience: {
       label: '工作经历',
@@ -283,6 +293,11 @@ export const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: 'Embodied AI Full-Stack',
       title: 'From perception to manipulation, ',
       accent: 'one deployable embodied AI loop.',
+    },
+    riskFullstack: {
+      eyebrow: 'Credit Risk Full-Stack',
+      title: 'From business to P&L, ',
+      accent: 'one deployable credit risk loop.',
     },
     experience: {
       label: 'Experience',

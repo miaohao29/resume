@@ -2443,9 +2443,12 @@ section[id] {
   }
 }
 
-/* ---------- 具身智能全栈 ---------- */
+/* ---------- 具身智能全栈 / 信贷风控全栈 ---------- */
 .section-shell.fullstack-section {
   padding-top: 0;
+}
+.fullstack-section + .fullstack-section {
+  padding-top: clamp(56px, 7vw, 88px);
 }
 .fullstack-flow {
   list-style: none;
