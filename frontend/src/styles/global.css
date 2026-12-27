@@ -1330,8 +1330,9 @@ section[id] {
 }
 
 /* ---------- 项目详情 ---------- */
-.detail {
-  padding-top: 56px;
+/* 顶栏下方直接进入 hero，覆盖 .section-shell 的通用上下留白 */
+main.section-shell.detail {
+  padding-top: 0;
 }
 .back-link {
   display: inline-flex;
@@ -1345,8 +1346,29 @@ section[id] {
 .back-link:hover {
   color: var(--accent);
 }
+.back-link-floating {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + var(--lift, 0px));
+  z-index: 40;
+  padding: 12px 18px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 17, 25, 0.88);
+  backdrop-filter: blur(10px);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.back-link-floating:hover {
+  border-color: var(--accent-line);
+}
+@media (max-width: 720px) {
+  .back-link-floating {
+    right: 16px;
+    bottom: calc(16px + var(--lift, 0px));
+    padding: 10px 14px;
+  }
+}
 .detail-hero {
-  padding: 62px 0 72px;
+  padding: 44px 0 64px;
   border-bottom: 1px solid var(--line);
 }
 .detail-meta {
@@ -2328,11 +2350,8 @@ section[id] {
     gap: 10px;
     padding: 24px 0;
   }
-  .detail {
-    padding-top: 40px;
-  }
   .detail-hero {
-    padding: 48px 0 54px;
+    padding: 28px 0 44px;
   }
   .detail-hero h1 {
     font-size: clamp(24px, 7vw, 30px);

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import type { Locale, Project } from '../../types/content'
 import { uiCopy } from '../../data/uiCopy'
@@ -10,13 +11,30 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
   const copy = uiCopy[locale].detail
   const showcase = projectShowcases[locale][project.id]
   const design = projectDesigns[locale][project.id]
+  const floatingBackRef = useRef<HTMLAnchorElement>(null)
+
+  // 页脚进入视口时抬高悬浮返回按钮，避免与页脚「回到顶部」重叠
+  useEffect(() => {
+    const link = floatingBackRef.current
+    const footer = document.querySelector('.site-footer')
+    if (!link || !footer) return
+
+    const update = () => {
+      const overlap = window.innerHeight - footer.getBoundingClientRect().top
+      link.style.setProperty('--lift', `${overlap > 0 ? overlap + 12 : 0}px`)
+    }
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [project.id])
 
   return (
     <main id="main" className="detail section-shell">
-      <Link className="back-link" to="/#projects">
-        ← {copy.back}
-      </Link>
-
       <div className="detail-hero">
         <p className="eyebrow">
           {copy.projectLabel} / {project.id.toUpperCase()}
@@ -96,6 +114,10 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           </div>
         </aside>
       </div>
+
+      <Link ref={floatingBackRef} className="back-link back-link-floating" to="/#projects">
+        ← {copy.back}
+      </Link>
     </main>
   )
 }
